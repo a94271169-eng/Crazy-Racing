@@ -390,20 +390,6 @@
   .ovr-row { display: flex; justify-content: space-between; gap: 10px; padding: 8px 12px; border-radius: 10px; background: rgba(255, 255, 255, 0.06); font-size: 14px; font-variant-numeric: tabular-nums; }
   .ovr-row span { color: var(--text-dim); }
   .ovr-row.new { background: rgba(255, 201, 51, 0.2); }
-  .mp-box { width: min(560px, 100%); margin: 10px auto; padding: 18px; border-radius: 18px; display: grid; gap: 12px; }
-  .mp-box h2 { margin: 0; font-family: var(--display); font-weight: 400; font-size: 22px; }
-  .mp-dim { margin: 0; color: var(--text-dim); font-size: 14px; }
-  .mp-joinrow { display: flex; gap: 8px; }
-  .mp-joinrow input { flex: 1; min-width: 0; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--panel-border); background: rgba(0, 0, 0, 0.25); color: var(--text); font-size: 18px; letter-spacing: 0.2em; text-transform: uppercase; }
-  .mp-code { font-size: 15px; color: var(--text-dim); }
-  .mp-code b { font-family: var(--display); font-weight: 400; font-size: 34px; color: var(--accent); letter-spacing: 0.15em; margin-left: 8px; }
-  .mp-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
-  .mp-list li { display: flex; align-items: center; gap: 10px; padding: 8px 12px; border-radius: 10px; background: rgba(255, 255, 255, 0.06); }
-  .mp-list li.me { background: rgba(255, 201, 51, 0.18); }
-  .mp-list li span:last-child { margin-left: auto; color: var(--text-dim); font-size: 13px; text-align: right; }
-  .mp-sw { width: 14px; height: 14px; border-radius: 50%; flex: none; border: 1px solid rgba(255, 255, 255, 0.5); }
-  .mp-host { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-  .mp-host select { padding: 9px 10px; border-radius: 10px; background: rgba(0, 0, 0, 0.35); color: var(--text); border: 1px solid var(--panel-border); font-size: 14px; }
   .tune-wrap { gap: 10px; }
 
   /* ---------- 레이스 ---------- */
@@ -514,7 +500,7 @@
 
   /* ---------- 모바일 ---------- */
   @media (max-width: 640px) {
-    .actions { grid-template-columns: repeat(4, 1fr); gap: 8px; }
+    .actions { grid-template-columns: repeat(3, 1fr); gap: 8px; }
     .tune-wrap { display: contents; }
     .start { grid-column: 1 / -1; order: -1; width: 100%; padding: 22px 20px; }
     .side { display: contents; }
@@ -568,7 +554,6 @@
     .race-overlay:has(#ovList li) .ov-side > p { margin: 8px 0 0; }
   }
   /* 작은 화면: 각 화면을 (100% / 배율) 크기로 그린 뒤 배율만큼 줄여서 화면에 꼭 맞게 */
-  .mp-note { font-size: 12.5px; opacity: 0.85; }
   .ui-scale { position: absolute; inset: 0; pointer-events: none; }
   .ui-scale .race-overlay, .ui-scale .tut { pointer-events: auto; }
   .ui-small .screen, .ui-small .setup, .ui-small .garage-page, .ui-small .map-page, .ui-small .ui-scale, .ui-small .set-wrap, .ui-small .car-info-wrap {
@@ -660,10 +645,6 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h9"/><path d="M17 6h3"/><circle cx="15" cy="6" r="2"/><path d="M4 12h3"/><path d="M11 12h9"/><circle cx="9" cy="12" r="2"/><path d="M4 18h11"/><path d="M19 18h1"/><circle cx="17" cy="18" r="2"/></svg>
         튜닝
       </button>
-      <button class="sub panel" id="multiBtn" type="button">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.6"/><path d="M15.5 14.2c3 .2 5.5 2.7 5.5 5.8"/></svg>
-        멀티
-      </button>
     </div>
     <button class="start" id="startBtn" type="button"><span>게임 시작</span></button>
     <div class="side">
@@ -738,41 +719,6 @@
     <p class="ro-note" id="optNote"></p>
   </section>
   <section class="map-grid" id="mapGrid" aria-label="맵 목록"></section>
-</main>
-
-<main class="map-page" id="multiPage" hidden>
-  <header class="gp-head">
-    <button class="back panel" id="mpBack" type="button">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
-      돌아가기
-    </button>
-    <h1>멀티플레이</h1>
-  </header>
-  <section class="mp-box panel" id="mpNA" hidden>
-    <h2>지금은 멀티플레이를 할 수 없어요</h2>
-    <p class="mp-dim">claude.ai에 로그인한 상태로 이 게임 링크에 들어오면 친구와 함께 달릴 수 있어요. 친구도 이 게임 링크를 열 수 있어야 해요.</p>
-  </section>
-  <section class="mp-box panel" id="mpJoin" hidden>
-    <h2>친구와 같이 달리기</h2>
-    <p class="mp-dim">방을 만들고 방 코드를 친구에게 알려주세요. 친구는 그 코드로 들어오면 돼요. 한 레이스에 최대 8명까지 달릴 수 있어요.</p>
-    <button class="btn-primary btn-small" id="mpCreate" type="button">방 만들기</button>
-    <div class="mp-joinrow"><input id="mpCodeIn" maxlength="8" placeholder="방 코드" autocomplete="off" aria-label="방 코드"><button class="btn-outline" id="mpJoinBtn" type="button">참가</button></div>
-    <p class="mp-dim" id="mpStatus"></p>
-    <p class="mp-dim mp-note" id="mpP2PNote" hidden>친구 기기와 직접 연결해요. 방을 만든 사람이 나가면 방이 끝나요. 일부 와이파이나 휴대폰 데이터에서는 연결이 안 될 수 있어요.</p>
-  </section>
-  <section class="mp-box panel" id="mpLobby" hidden>
-    <div class="mp-code">방 코드 <b id="mpCodeTxt"></b></div>
-    <p class="mp-dim">친구에게 이 코드를 알려주세요. 내 차는 보관함에서 고른 차, 튜닝한 색과 배기 소리 그대로 나가요.</p>
-    <ul class="mp-list" id="mpList"></ul>
-    <div class="mp-host" id="mpHostCtl" hidden>
-      <label for="mpMap">맵</label><select id="mpMap"></select>
-      <label class="ro-check"><input type="checkbox" id="mpRain"> 🌧️ 비</label>
-      <button class="btn-primary btn-small" id="mpGo" type="button">레이스 시작</button>
-    </div>
-    <p class="mp-dim" id="mpWait"></p>
-    <button class="btn-outline" id="mpLeaveBtn" type="button">방 나가기</button>
-    <p class="mp-dim mp-note" id="mpP2PNote2" hidden>방을 만든 사람이 나가면 방이 끝나요.</p>
-  </section>
 </main>
 
 <!-- 5. 레이스 -->
@@ -936,7 +882,6 @@
       <button class="btn-outline" id="ovReset" type="button" hidden>↺ 코스 복귀</button>
       <button class="btn-outline" id="ovRetry" type="button">다시 하기</button>
       <button class="btn-outline" id="ovMaps" type="button">맵 선택</button>
-      <button class="btn-primary btn-small" id="ovLobby" type="button" hidden>대기실로</button>
       <button class="btn-outline" id="ovSettings" type="button" hidden>⚙️ 설정</button>
       <button class="btn-outline" id="ovFull" type="button" hidden>⛶ 전체 화면</button>
       <button class="btn-outline" id="ovHome" type="button">메인으로</button>
@@ -4172,140 +4117,14 @@
   }
   function closeMapSelect() { $('mapPage').hidden = true; $('home').hidden = false; resize(); }
 
-  /* ===================== 온라인: 맵별 최고 기록판(닉네임) + 멀티플레이 ===================== */
+  /* ===================== 온라인: 맵별 최고 기록판(닉네임) ===================== */
   /* claude.ai에 로그인해서 이 게임 링크로 들어왔을 때만 켜짐. 안 되면 혼자 하는 게임은 그대로 */
-  var NET = { db: null, uid: null, board: {}, room: null };
-  var MP = { room: null, code: '', lastEpoch: -1, hostSeen: false, unsub: null, joinedAt: 0 };
-  /* ---- 멀티플레이 (Claude 밖, 예: GitHub 사이트): 방 코드로 기기끼리 직접 연결 (PeerJS 무료 서버로 서로를 찾음) ----
-     방을 만든 사람의 기기가 중계소가 되어 모두의 상태를 받아서 다른 사람에게 나눠 줌 (최대 8명).
-     Claude 방 기능과 같은 모양(join → presence / onPeers / peers / leave)이라 아래 멀티 코드는 그대로 씀 */
-  var P2P_LIB = 'https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js';
-  function p2pLoad() {
-    if (window.Peer) return Promise.resolve();
-    if (p2pLoad.p) return p2pLoad.p;
-    p2pLoad.p = new Promise(function (res, rej) {
-      var s = document.createElement('script'); s.src = P2P_LIB; s.async = true;
-      s.onload = function () { if (window.Peer) res(); else { p2pLoad.p = null; rej(new Error('연결 도구를 불러오지 못했어요. 인터넷 연결을 확인해 주세요.')); } };
-      s.onerror = function () { p2pLoad.p = null; rej(new Error('연결 도구를 불러오지 못했어요. 인터넷 연결을 확인해 주세요.')); };
-      document.head.appendChild(s);
-    });
-    return p2pLoad.p;
-  }
-  function p2pOpts() { var o = window.CRAZY_PEER_OPTS; return o && typeof o === 'object' ? o : {}; }   // 보통은 비어 있음 = PeerJS 무료 서버 (시험할 때만 바꿈)
-  function p2pClean(o) {                                                 // 다른 기기에서 온 값: 이상한 키는 버림
-    var r = {}; if (!o || typeof o !== 'object') return r;
-    Object.keys(o).forEach(function (k) { if (k !== '__proto__' && k !== 'constructor' && k !== 'prototype') r[k] = o[k]; });
-    return r;
-  }
-  var P2PLobby = { p2p: true, join: function (name, asHost) {
-    var code = String(name).replace(/^race-/, '');
-    return p2pLoad().then(function () { return p2pRoom(code, !!asHost); });
-  } };
-  function p2pRoom(code, asHost) {
-    var HUB = 'crazy-racing-v1-' + code;
-    return new Promise(function (resolve, reject) {
-      var peer, me = null, done = false, closed = false, hubConn = null, lastHub = Date.now();
-      var conns = {}, last = {}, peers = {}, myPres = {}, subs = [], errSubs = [], timers = [];
-      function cleanup() { timers.forEach(function (t) { clearInterval(t); clearTimeout(t); }); timers = []; try { if (peer) peer.destroy(); } catch (e) {} }
-      function fail(msg) { if (done) return; done = true; closed = true; cleanup(); reject(new Error(msg)); }
-      function notify() { subs.slice().forEach(function (f) { try { f(); } catch (e) {} }); }
-      function lost() { if (closed) return; closed = true; cleanup(); errSubs.slice().forEach(function (f) { try { f(); } catch (e) {} }); }
-      function send(c, m) { try { if (c && c.open) c.send(m); } catch (e) {} }
-      function merge(id, patch) { var e = peers[id] || (peers[id] = { presence: {}, at: 0 }); Object.assign(e.presence, p2pClean(patch)); e.at = Date.now(); }
-      function others(skip, m) { Object.keys(conns).forEach(function (id) { if (id !== skip) send(conns[id], m); }); }
-      var room = {
-        presence: function (patch) {
-          if (closed || !patch || typeof patch !== 'object') return Promise.resolve();
-          Object.assign(myPres, patch); merge(me, patch);
-          if (asHost) others(null, { t: 'p', id: me, patch: patch }); else send(hubConn, { t: 'p', patch: patch });
-          notify(); return Promise.resolve();
-        },
-        peers: function () {
-          return Object.keys(peers).map(function (id) { var e = peers[id]; return { peer: id, kind: 'viewer', isMe: id === me, sameTab: id === me, presence: e.presence, updatedAt: e.at }; });
-        },
-        onPeers: function (fn, onErr) {
-          subs.push(fn); if (onErr) errSubs.push(onErr); setTimeout(function () { if (!closed) fn(); }, 0);
-          return function () { subs = subs.filter(function (f) { return f !== fn; }); errSubs = errSubs.filter(function (f) { return f !== onErr; }); };
-        },
-        leave: function () { if (!closed) { closed = true; cleanup(); } return Promise.resolve(); }
-      };
-      var Peer = window.Peer;
-      if (asHost) {                                                      // 방장: 방 코드 이름으로 중계소를 엶
-        try { peer = new Peer(HUB, p2pOpts()); } catch (e) { fail('이 기기에서는 직접 연결을 쓸 수 없어요.'); return; }
-        var drop = function (cid) {
-          if (!conns[cid] && !peers[cid]) return;
-          delete conns[cid]; delete last[cid]; delete peers[cid];
-          others(null, { t: 'bye', id: cid }); notify();
-        };
-        peer.on('open', function (id) {
-          me = id; merge(me, myPres); done = true; resolve(room);
-          timers.push(setInterval(function () {
-            var now = Date.now();
-            Object.keys(conns).forEach(function (cid) { send(conns[cid], { t: 'k' }); if (now - (last[cid] || now) > 7000) drop(cid); });
-          }, 1500));
-        });
-        peer.on('connection', function (c) {
-          c.on('open', function () {
-            if (closed) { c.close(); return; }
-            if (Object.keys(conns).length >= 7) { send(c, { t: 'full' }); setTimeout(function () { try { c.close(); } catch (e) {} }, 400); return; }
-            conns[c.peer] = c; last[c.peer] = Date.now();
-          });
-          c.on('data', function (m) {
-            var cid = c.peer; if (!m || typeof m !== 'object' || conns[cid] !== c) return;
-            last[cid] = Date.now();
-            if (m.t === 'hello') {
-              merge(cid, m.presence);
-              var snap = {}; Object.keys(peers).forEach(function (id) { snap[id] = peers[id].presence; });
-              send(c, { t: 'all', peers: snap });
-              others(cid, { t: 'p', id: cid, patch: p2pClean(m.presence) }); notify();
-            } else if (m.t === 'p' && peers[cid] && m.patch && typeof m.patch === 'object') {
-              var pt = p2pClean(m.patch); merge(cid, pt); others(cid, { t: 'p', id: cid, patch: pt }); notify();
-            }
-          });
-          c.on('close', function () { if (conns[c.peer] === c) drop(c.peer); });
-          c.on('error', function () { if (conns[c.peer] === c) drop(c.peer); });
-        });
-        peer.on('disconnected', function () { if (!closed) { try { peer.reconnect(); } catch (e) {} } });   // 찾기 서버만 끊긴 것: 이미 연결된 친구는 그대로
-        peer.on('error', function (err) {
-          if (!done) fail(err && err.type === 'unavailable-id' ? '이 방 코드는 이미 쓰이고 있어요. 방을 다시 만들어 주세요.' : '연결 서버에 접속하지 못했어요. 인터넷 연결을 확인해 주세요.');
-        });
-      } else {                                                           // 참가자: 방장의 중계소에 연결
-        try { peer = new Peer(p2pOpts()); } catch (e) { fail('이 기기에서는 직접 연결을 쓸 수 없어요.'); return; }
-        timers.push(setTimeout(function () { fail('방에 연결하지 못했어요. 코드를 확인하고 다시 해 주세요. 와이파이나 데이터 환경에 따라 연결이 안 될 수도 있어요.'); }, 20000));
-        peer.on('open', function (id) {
-          me = id;
-          var c = hubConn = peer.connect(HUB, { reliable: true });
-          c.on('open', function () { send(c, { t: 'hello', presence: myPres }); });
-          c.on('data', function (m) {
-            if (!m || typeof m !== 'object') return;
-            lastHub = Date.now();
-            if (m.t === 'all' && m.peers && typeof m.peers === 'object') {
-              Object.keys(m.peers).forEach(function (id) { if (id !== me) merge(id, m.peers[id]); });
-              merge(me, myPres);
-              if (!done) {
-                done = true; resolve(room);
-                timers.push(setInterval(function () { send(hubConn, { t: 'k' }); if (Date.now() - lastHub > 7000) lost(); }, 1500));
-              }
-              notify();
-            } else if (m.t === 'p' && typeof m.id === 'string' && m.id !== me && m.patch && typeof m.patch === 'object') { merge(m.id, m.patch); notify(); }
-            else if (m.t === 'bye' && typeof m.id === 'string' && m.id !== me) { delete peers[m.id]; notify(); }
-            else if (m.t === 'full') fail('방이 꽉 찼어요 (최대 8명).');
-          });
-          c.on('close', function () { if (!done) fail('방에 연결하지 못했어요.'); else lost(); });
-          c.on('error', function () { if (!done) fail('방에 연결하지 못했어요.'); });
-        });
-        peer.on('error', function (err) {
-          if (!done) fail(err && err.type === 'peer-unavailable' ? '그 코드의 방을 찾을 수 없어요. 코드를 다시 확인해 주세요.' : '연결 서버에 접속하지 못했어요. 인터넷 연결을 확인해 주세요.');
-        });
-      }
-    });
-  }
+  var NET = { db: null, uid: null, board: {} };
   function netInit() {
-    if (!window.claude || typeof window.claude.use !== 'function') { NET.room = P2PLobby; return; }
+    if (!window.claude || typeof window.claude.use !== 'function') return;
     window.claude.use('user').then(function (u) { return u ? u.id() : null; }).catch(function () { return null; })
       .then(function (id) { NET.uid = id || null; return window.claude.use('db'); }).catch(function () { return null; })
       .then(function (db) { if (!db || !NET.uid) return; NET.db = db; subscribeBoard(); syncMyRecords(); });
-    window.claude.use('room').then(function (room) { NET.room = room || P2PLobby; mpRender(); }).catch(function () { NET.room = P2PLobby; mpRender(); });
   }
   function isMapId(id) { return MAPS.some(function (m) { return m.id === id; }); }
   function fmtRec(map, t) { return map.kind === 'drag' ? t.toFixed(3) + '초' : fmtTime(t); }
@@ -4389,109 +4208,7 @@
     row('맵 최고 기록', fmtRec(map, top.t) + ' · ' + top.nick + (top.me && isNew && (!others.length || t < others[0].t) ? '  🏆' : ''), top.me ? 'new' : '');
   }
 
-  /* ---- 멀티플레이: 방 코드로 같은 방에 모여, 각자 자기 위치를 실시간으로 공유 ---- */
-  function mpValidCol(c) { return /^#[0-9a-fA-F]{6}$/.test(c || '') ? c : '#4f8cff'; }
-  function mpPeers() { return MP.room ? MP.room.peers().filter(function (p) { return p.kind === 'viewer' && p.presence && typeof p.presence.nick === 'string'; }) : []; }
-  function mpSelf() { return MP.room ? MP.room.peers().filter(function (p) { return p.isMe && p.sameTab; })[0] : null; }
-  function mpHostPeer() {
-    var hs = mpPeers().filter(function (p) { return p.presence.host === true; }).sort(function (a, b) { return a.peer < b.peer ? -1 : 1; });
-    return hs[0] || null;
-  }
-  function mpIsHost() { var h = mpHostPeer(); return !!(h && h.isMe && h.sameTab); }
-  function mpMeState() { return { nick: safeNick(profile && profile.nickname), car: activeId, col: getCarColor(activeId), lv: (profile && profile.level) || 1 }; }
-  function mpCode() { var s = 'abcdefghjkmnpqrstuvwxyz23456789', c = ''; for (var i = 0; i < 4; i++) c += s[Math.floor(Math.random() * s.length)]; return c; }
-
-  function openMulti() {
-    var def = activeId ? defById(activeId) : null;
-    if (!def || !def.build) { toast('레이스에 쓸 차량이 없어요.'); return; }
-    closeTuning(true);
-    var sel = $('mpMap'); sel.innerHTML = '';
-    MAPS.forEach(function (m) { if (m.kind === 'tutorial') return; var o = document.createElement('option'); o.value = m.id; o.textContent = m.name; sel.appendChild(o); });
-    sel.value = 'gp';
-    $('home').hidden = true; $('garagePage').hidden = true; $('mapPage').hidden = true; $('multiPage').hidden = false;
-    $('mpStatus').textContent = '';
-    mpRender();
-  }
-  function closeMulti() { mpLeave(); $('multiPage').hidden = true; $('home').hidden = false; renderHome(); resize(); }
-  function mpEnter(code, asHost) {
-    if (!NET.room || MP.room) return;
-    code = String(code || '').toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 8);
-    if (code.length < 3) { toast('방 코드를 확인해 주세요.'); return; }
-    var p2p = !!NET.room.p2p;
-    $('mpStatus').textContent = p2p ? (asHost ? '방을 여는 중…' : '방에 연결하는 중… (최대 20초)') : '방에 들어가는 중…';
-    (p2p ? NET.room.join('race-' + code, !!asHost) : NET.room.join('race-' + code)).then(function (rm) {
-      MP.room = rm; MP.code = code; MP.lastEpoch = -1; MP.hostSeen = !!asHost; MP.joinedAt = Date.now();
-      var st = mpMeState(); st.host = !!asHost; st.race = null; st.start = null;
-      rm.presence(st).catch(function () {});
-      MP.unsub = rm.onPeers(mpOnPeers, function () { toast('방 연결이 끊겼어요.'); mpLeave(); mpRender(); });
-      $('mpStatus').textContent = '';
-      mpRender();
-    }).catch(function (e) { $('mpStatus').textContent = (p2p && e && e.message) ? e.message : '방에 들어갈 수 없어요. 잠시 후 다시 해 주세요.'; });
-  }
-  function mpLeave() {
-    if (MP.unsub) { MP.unsub(); MP.unsub = null; }
-    if (MP.room) { var rm = MP.room; MP.room = null; rm.leave().catch(function () {}); }
-    MP.code = '';
-  }
-  function mpOnPeers() {
-    if (!MP.room) return;
-    var peers = mpPeers(), host = mpHostPeer();
-    if (!host && peers.length) {                                         // 방장이 나가면 남은 사람 중 한 명이 방장
-      var first = peers.slice().sort(function (a, b) { return a.peer < b.peer ? -1 : 1; })[0];
-      if (first.isMe && first.sameTab) MP.room.presence({ host: true }).catch(function () {});
-    }
-    if (host && !(host.isMe && host.sameTab)) {
-      var s = host.presence.start, e = s && typeof s.e === 'number' ? s.e : 0;
-      if (!MP.hostSeen) { MP.hostSeen = true; MP.lastEpoch = e; }        // 들어오기 전에 시작된 레이스는 무시
-      else if (e > MP.lastEpoch && s && isMapId(s.map) && Array.isArray(s.order)) { MP.lastEpoch = e; mpLaunch(s.map, e, s.order, s.rain === true); }
-    }
-    if (!$('multiPage').hidden) mpRender();
-  }
-  function mpStart() {
-    if (!MP.room || !mpIsHost()) return;
-    var mapId = $('mpMap').value, order = mpPeers().map(function (p) { return p.peer; }).sort().slice(0, 8);
-    var e = Date.now(); MP.lastEpoch = e;
-    var rainOn = $('mpRain').checked;
-    MP.room.presence({ start: { e: e, map: mapId, order: order, rain: rainOn } }).catch(function () {});
-    mpLaunch(mapId, e, order, rainOn);
-  }
-  function mpLaunch(mapId, e, order, rainOn) {
-    var me = mpSelf(), slot = me ? order.indexOf(me.peer) : -1;
-    if (slot < 0) return;
-    $('multiPage').hidden = true;
-    startRace(mapId, { multi: true, epoch: e, slot: slot, count: order.length, rain: rainOn === true });
-  }
-  function mpBackToLobby() {
-    stopRace();
-    Sound.music('menu');
-    if (!MP.room) { $('home').hidden = false; renderHome(); resize(); return; }
-    $('multiPage').hidden = false; mpRender();
-  }
-  function mpRender() {
-    if ($('multiPage').hidden) return;
-    var avail = !!NET.room;
-    $('mpNA').hidden = avail; $('mpJoin').hidden = !avail || !!MP.room; $('mpLobby').hidden = !MP.room;
-    $('mpP2PNote').hidden = $('mpP2PNote2').hidden = !(NET.room && NET.room.p2p);
-    if (!MP.room) return;
-    $('mpCodeTxt').textContent = MP.code.toUpperCase();
-    var list = $('mpList'); list.innerHTML = '';
-    var host = mpHostPeer(), peers = mpPeers();
-    peers.forEach(function (pe) {
-      var pr = pe.presence, li = document.createElement('li'), mine = pe.isMe && pe.sameTab;
-      if (mine) li.className = 'me';
-      var sw = document.createElement('span'); sw.className = 'mp-sw'; sw.style.background = mpValidCol(pr.col);
-      var nm = document.createElement('b'); nm.textContent = (host && host.peer === pe.peer ? '👑 ' : '') + safeNick(pr.nick) + (mine ? ' (나)' : '');
-      var d = defById(pr.car), info = document.createElement('span');
-      info.textContent = (d ? d.name : '?') + ' · Lv.' + (Number(pr.lv) || 1) + (pr.race ? ' · 레이스 중' : '');
-      li.appendChild(sw); li.appendChild(nm); li.appendChild(info); list.appendChild(li);
-    });
-    var isHost = mpIsHost();
-    $('mpHostCtl').hidden = !isHost;
-    $('mpWait').textContent = isHost ? (peers.length > 1 ? peers.length + '명이 모였어요. 맵을 고르고 레이스 시작을 눌러주세요.' : '친구가 들어오길 기다리는 중이에요. 혼자서도 시작할 수 있어요.')
-                                     : '방장이 레이스를 시작하길 기다리는 중이에요…';
-  }
-
-  /* 레이스 중: 내 위치를 보내고, 다른 사람 차를 그리기 */
+  /* 차 위에 띄우는 이름표 (고스트·연습 차) */
   function nameTag(text) {
     var tex = canvasTex(256, 64, function (g, w, h) {
       g.fillStyle = 'rgba(8,12,24,0.72)'; g.fillRect(8, 8, w - 16, h - 16);
@@ -4500,111 +4217,9 @@
     var sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, depthTest: false, transparent: true }));
     sp.scale.set(3.2, 0.8, 1); sp.renderOrder = 10; return sp;
   }
-  function mpRaceTick(r, dt) {
-    var rm = MP.room; if (!rm) return;
-    var p = r.player, tr = r.tr;
-    r.mpSend = (r.mpSend || 0) - dt;
-    if (r.mpSend <= 0) {
-      r.mpSend = 1 / 15;
-      rm.presence({ race: { e: r.multi.epoch, x: Math.round(p.x * 100) / 100, z: Math.round(p.z * 100) / 100, y: Math.round(trackY(tr, p.idx, p.x, p.z) * 100) / 100, i: p.idx,
-        h: Math.round(p.heading * 1000) / 1000, v: Math.round(p.v * 100) / 100, p: Math.round(p.prog), f: r.finishTime != null ? Math.round(r.finishTime * 1000) / 1000 : null,
-        b: (keys.down && p.v > 0.3) ? 1 : 0 } }).catch(function () {});
-    }
-    var seen = {}, now = Date.now(), k = Math.min(1, dt * 10);
-    rm.peers().forEach(function (pe) {
-      if ((pe.isMe && pe.sameTab) || pe.kind !== 'viewer') return;
-      var ra = pe.presence && pe.presence.race;
-      if (!ra || ra.e !== r.multi.epoch || typeof ra.x !== 'number' || typeof ra.z !== 'number') return;
-      seen[pe.peer] = true;
-      var rc = r.remotes[pe.peer];
-      if (!rc) {
-        var d = defById(pe.presence.car); if (!d || !d.build) d = defById('rookie');
-        var car = makeRaceCar(d, mpValidCol(pe.presence.col), false); r.scene.add(car);
-        var tag = nameTag(safeNick(pe.presence.nick)); tag.position.y = new THREE.Box3().setFromObject(car).max.y + 0.9; car.add(tag);
-        rc = r.remotes[pe.peer] = { car: car, x: ra.x, z: ra.z, h: ra.h || 0, y: ra.y || 0, nick: safeNick(pe.presence.nick), col: mpValidCol(pe.presence.col) };
-      }
-      rc.ra = ra;
-      var v = Number(ra.v) || 0, h = Number(ra.h) || 0, age = Math.min(0.35, Math.max(0, (now - pe.updatedAt) / 1000));
-      var tx = ra.x + Math.cos(h) * v * age, tz = ra.z - Math.sin(h) * v * age;
-      if (Math.abs(tx - rc.x) + Math.abs(tz - rc.z) > 40) { rc.x = tx; rc.z = tz; rc.h = h; }
-      rc.x += (tx - rc.x) * k; rc.z += (tz - rc.z) * k; rc.y += ((Number(ra.y) || 0) - rc.y) * k;
-      rc.h += Math.atan2(Math.sin(h - rc.h), Math.cos(h - rc.h)) * k;
-      updateCarMesh(rc.car, rc.x, rc.z, rc.h, rc.y, (typeof ra.i === 'number' && ra.i >= 0 && ra.i < tr.N) ? carPitch(tr, ra.i | 0, rc.h) : 0);
-      setCarLights(rc.car, !!ra.b, v < -0.3);
-      var dx = p.x - rc.x, dz = p.z - rc.z, dist = Math.sqrt(dx * dx + dz * dz), CR = r.collR || 2.6;
-      if (Math.abs(rc.y - (tr.pts[p.idx].y || 0)) < 2.5 && dist < CR && dist > 0.001) {      // 부딪히면 내 차만 밀려남
-        var ov = CR - dist; p.x += dx / dist * ov; p.z += dz / dist * ov; p.v *= 0.985;
-      }
-    });
-    Object.keys(r.remotes).forEach(function (key) { if (!seen[key]) { r.scene.remove(r.remotes[key].car); delete r.remotes[key]; } });
-    if (r.mpDone) { r.mpRowT = (r.mpRowT || 0) - dt; if (r.mpRowT <= 0) { r.mpRowT = 0.5; mpFillRows(r); } }   // 결과 창: 다른 사람이 들어올 때마다 순위 갱신
-  }
-  function mpRank(r) {
-    var mine = r.player.prog, myF = r.finishTime, rank = 1;
-    Object.keys(r.remotes).forEach(function (key) {
-      var ra = r.remotes[key].ra || {};
-      if (ra.f != null) { if (myF == null || ra.f < myF) rank++; }
-      else if (myF == null && Number(ra.p) > mine) rank++;
-    });
-    return rank;
-  }
-  function mpRows(r) {
-    var rows = [{ name: safeNick(profile && profile.nickname), t: r.finishTime, p: Infinity, me: true }];
-    Object.keys(r.remotes).forEach(function (key) {
-      var rc = r.remotes[key], ra = rc.ra || {};
-      rows.push({ name: rc.nick, t: ra.f != null ? Number(ra.f) : null, p: Number(ra.p) || 0, me: false });
-    });
-    rows.sort(function (a, b) {
-      if (a.t != null && b.t != null) return a.t - b.t;
-      if (a.t != null) return -1; if (b.t != null) return 1;
-      return b.p - a.p;
-    });
-    return rows;
-  }
-  function showMultiResults() {
-    var r = race, map = r.map;
-    if (!r.mpDone) {
-      r.mpDone = true;
-      var prev = profile && profile.best && profile.best[map.id], rows0 = mpRows(r);
-      var place = rows0.map(function (x) { return x.me; }).indexOf(true) + 1, humans = rows0.length;
-      var reward = 20 + (place === 1 && humans > 1 ? 30 : 0), leveled = 0, achRes = null;
-      if (profile) {
-        profile.best = profile.best || {}; profile.bestCar = profile.bestCar || {};
-        if (!prev || r.finishTime < prev) { profile.best[map.id] = r.finishTime; profile.bestCar[map.id] = defById(r.defId).name; }
-        leveled += addXP(reward);
-        if (humans > 1 && !r.drag) { achRes = recordRace(map.id, place, r.maxV * 3.6, r.wallHits === 0); leveled += achRes.levels; }
-        else { ensureProgress(profile); profile.stats.maxKmh = Math.max(profile.stats.maxKmh, r.maxV * 3.6); achRes = checkAchievements(); leveled += achRes.levels; }
-        giveRaceCoins(typeof prev === 'number' && r.finishTime < prev, achRes);
-        save(profile); syncMyRecords();
-      }
-      r.mpInfo = '멀티 레이스 · 경험치 +' + reward + (leveled ? ' · 레벨 업! Lv.' + profile.level : '');
-      fillRecordBox(map, r.finishTime, prev);
-      var oa = $('ovAch'); oa.innerHTML = '';
-      if (achRes && achRes.got.length) {
-        achRes.got.forEach(function (a) { var line = document.createElement('div'); line.className = 'ov-ach-line'; line.textContent = a.icon + ' 업적 달성: ' + a.title + (a.car ? ' · 🔓 ' + defById(a.car).name + ' 해금!' : '') + ' (+' + a.xp + ' XP · 🪙 +' + COIN.ach + ')'; oa.appendChild(line); });
-      }
-      setOvButtons('multi-result');
-      $('raceOverlay').hidden = false;
-    }
-    mpFillRows(r);
-  }
-  function mpFillRows(r) {
-    var rows = mpRows(r), list = $('ovList'); list.innerHTML = '';
-    var place = rows.map(function (x) { return x.me; }).indexOf(true) + 1;
-    $('ovTitle').textContent = place === 1 ? '🏆 1위!' : place + '위로 완주';
-    rows.forEach(function (x, n) {
-      var li = document.createElement('li'); if (x.me) li.className = 'me';
-      var a = document.createElement('span'); a.textContent = x.t != null ? (n + 1) + '위' : '-';
-      var b = document.createElement('span'); b.textContent = x.name;
-      var c = document.createElement('span'); c.textContent = x.t != null ? fmtRec(r.map, x.t) : '주행 중';
-      li.appendChild(a); li.appendChild(b); li.appendChild(c); list.appendChild(li);
-    });
-    $('ovInfo').textContent = r.mpInfo || '';
-  }
   function setOvButtons(mode) {
-    var multi = mode.indexOf('multi') === 0;
     $('ovResume').hidden = mode.indexOf('pause') < 0; $('ovSettings').hidden = mode.indexOf('pause') < 0; $('ovReset').hidden = mode.indexOf('pause') < 0;
-    $('ovRetry').hidden = multi; $('ovMaps').hidden = multi; $('ovLobby').hidden = !multi;
+    $('ovRetry').hidden = false; $('ovMaps').hidden = false;
     $('ovFull').hidden = mode.indexOf('pause') < 0 || !fsOK(); updateFSBtns();
   }
   netInit();
@@ -4761,7 +4376,7 @@
   function setupGhost(r) {
     var mode = r.ro.ghost, mine = myGhost(r.map.id);
     r.refMine = mine;
-    if (r.multi || mode === 'off') return;
+    if (mode === 'off') return;
     function use(g, label) { r.ghostData = g; r.ref = g; r.ghostCar = makeGhostCar(g, label); r.scene.add(r.ghostCar); }
     if (mode === 'top') {
       fetchTopGhost(r.map.id).then(function (top) {
@@ -4866,7 +4481,6 @@
   function draftTick(r, dt) {
     var p = r.player, tr = r.tr, others = [], tgt = 0;
     r.ais.forEach(function (a) { if (a.fin === null) { var ps = aiPose(a, tr); others.push({ x: ps.x, z: ps.z, v: a.v }); } });
-    if (r.multi) Object.keys(r.remotes).forEach(function (key) { var rc = r.remotes[key]; others.push({ x: rc.x, z: rc.z, v: Number((rc.ra || {}).v) || 0 }); });
     if (r.phase === 'racing' && p.v > 14) tgt = draftOf(p.x, p.z, p.heading, others);
     p.draft = (p.draft || 0) + (tgt - (p.draft || 0)) * Math.min(1, dt * (tgt > (p.draft || 0) ? 2.5 : 1.5));
     var ps2 = p.prog * tr.ds;                                             // 라이벌끼리, 그리고 내 뒤에 붙은 라이벌도
@@ -5075,7 +4689,7 @@
   function tutFinish(r) {
     var T = r.tut; T.over = true;
     tutRemovePace(r);
-    r.phase = 'finished'; r.mpDone = true;
+    r.phase = 'finished'; r.resultsShown = true;
     var first = !!profile && !profile.tutDone, lv = 0;
     if (profile) { if (first) { profile.tutDone = true; lv = addXP(100); } save(profile); }
     Sound.sfx('success');
@@ -5117,7 +4731,6 @@
     st = Object.assign({}, st, { steerK: settings().steer / 100 });     // 핸들 감도
     var ro = raceOpts();
     if (opts.challenge) ro = Object.assign(ro, opts.challenge.ro);       // 오늘의 도전: 조건 고정
-    if (opts.multi) ro = Object.assign(ro, { rain: !!opts.rain, ghost: 'off' });
     var tutorial = map.kind === 'tutorial';
     if (tutorial) ro = Object.assign(ro, { rain: false, ghost: 'off', line: true, diff: 'normal' });
     var rain = ro.rain && map.theme !== 'snow';
@@ -5131,7 +4744,7 @@
 
     var N = tr.N, buildable = VEHICLE_DEFS.filter(function (d) { return d.build && !d.noAI; });
     var grid = [{ m: -10, lane: -4.0 }, { m: -10, lane: 4.0 }, { m: -24, lane: -1.5 }];
-    if (map.kind === 'drag' || opts.multi || tutorial) grid = [];                   // 드래그·멀티: AI 라이벌 없음
+    if (map.kind === 'drag' || tutorial) grid = [];                                // 드래그·튜토리얼: AI 라이벌 없음
     var ais = grid.map(function (gp, n) {
       var d = buildable[Math.floor(Math.random() * buildable.length)];
       var cols = AI_COLORS.filter(function (c) { return c.toLowerCase() !== getCarColor(def.id).toLowerCase(); });
@@ -5144,10 +4757,6 @@
     });
     var drag = map.kind === 'drag';
     var sb = drag ? 0 : Math.round(24 / tr.ds), start = drag ? tr.startIdx - 2 : (N - sb) % N, lane0 = drag ? 0 : 4;
-    if (opts.multi) {                                                     // 멀티: 정해진 출발 자리 (2줄씩)
-      if (drag) lane0 = Math.max(-7, Math.min(7, (opts.slot - (opts.count - 1) / 2) * 4.2));
-      else { sb = Math.round((10 + Math.floor(opts.slot / 2) * 10) / tr.ds); start = (N - sb) % N; lane0 = opts.slot % 2 ? 4 : -4; }
-    }
     var p = { x: tr.pts[start].x + tr.nx[start] * lane0, z: tr.pts[start].z + tr.nz[start] * lane0, heading: headingOf(tr, start),
               v: 0, steer: 0, idx: start, prog: -sb, off: lane0, hit: 0 };
     locate(p, tr); p.prog = -sb;
@@ -5160,7 +4769,6 @@
     p.draft = 0; p.slip = 0;
     var psz = new THREE.Box3().setFromObject(pcar).getSize(new THREE.Vector3());
     race.drag = drag;
-    if (opts.multi) { race.multi = { epoch: opts.epoch, slot: opts.slot, count: opts.count }; race.remotes = {}; }
     if (drag) { race.startX = tr.pts[tr.startIdx].x; race.finishX = tr.pts[tr.finishIdx].x; race.endX = tr.pts[tr.N - 1].x - 3; }
     $('raceLap').previousElementSibling.textContent = drag ? '거리' : '랩';
     $('raceBest').previousElementSibling.textContent = drag ? '최고 기록' : '최고 랩';
@@ -5212,7 +4820,6 @@
     race.stopped = true;
     keepAwake(false);
     if (race.resTimer) clearInterval(race.resTimer);
-    if (race.multi && MP.room) MP.room.presence({ race: null }).catch(function () {});
     if (race.engine) { race.engine.stop(); race.engine = null; }
     Sound.quiet();
     $('tutBox').hidden = true; $('race').classList.remove('tutorial');
@@ -5241,7 +4848,6 @@
 
   function rankOf() {
     var r = race, mine = r.player.prog, rank = 1;
-    if (r.multi) return mpRank(r);
     r.ais.forEach(function (a) { if (a.s / r.tr.ds > mine) rank++; });
     return rank;
   }
@@ -5273,7 +4879,6 @@
       Sound.loop('rain', r.rain ? 0.16 : 0);
       gearUpdate(r, p, inp, dt);
       if (r.engine) r.engine.update(r.rpm, inp.throttle, p.v, dt);
-      if (r.multi) mpRaceTick(r, dt);
       setCarLights(r.pcar, inp.brake > 0 && p.v > 0.3, p.v < -0.3);           // 브레이크등 / 후진등
       r.ais.forEach(function (a) {
         if (a.fin === null) { var pv = a.v; stepAI(a, dt, tr); setCarLights(a.car, pv - a.v > 4 * dt, false); if (a.s >= r.map.laps * tr.length) a.fin = r.time; }
@@ -5320,7 +4925,7 @@
       }
       lapTrack(r); recTick(r); draftTick(r, dt);                          // 구간 기록, 고스트 녹화, 슬립스트림
       if (r.tut) tutTick(r, dt);
-      if (r.phase === 'finished' && r.time >= r.resultAt && $('raceOverlay').hidden && !r.mpDone) { if (r.multi) showMultiResults(); else if (r.drag) showDragResults(); else showResults(); }
+      if (r.phase === 'finished' && r.time >= r.resultAt && $('raceOverlay').hidden && !r.resultsShown) { if (r.drag) showDragResults(); else showResults(); }
       if (r.goShow > 0) { r.goShow -= dt; if (r.goShow <= 0) $('countdown').hidden = true; }
     }
     /* AI 위치, 플레이어 위치 반영 */
@@ -5522,7 +5127,7 @@
     var lap = Math.min(r.map.laps, Math.max(1, Math.floor(p.prog / r.tr.N) + 1));
     if (r.drag) $('raceLap').textContent = Math.max(0, Math.min(r.map.dragLen, Math.round(p.x - r.startX))) + ' / ' + r.map.dragLen + 'm';
     else $('raceLap').textContent = lap + ' / ' + r.map.laps;
-    $('racePos').textContent = rankOf() + ' / ' + ((r.multi ? Object.keys(r.remotes).length : r.ais.length) + 1);
+    $('racePos').textContent = rankOf() + ' / ' + (r.ais.length + 1);
     $('raceTime').textContent = fmtTime(r.time);
     $('raceSpeed').textContent = Math.round(Math.abs(p.v) * 3.6);
     var gt = r.gear === 0 ? 'R' : ((Math.abs(p.v) < 0.6 && !keys.up) ? 'N' : String(r.gear));
@@ -5551,7 +5156,6 @@
     if (r.mmTick <= 0) {
       r.mmTick = 0.12;
       var dots = r.ais.map(function (a) { var ps = aiPose(a, r.tr); return { x: ps.x, z: ps.z, r: 4, c: '#9aa3b2' }; });
-      if (r.multi) Object.keys(r.remotes).forEach(function (key) { var rc = r.remotes[key]; dots.push({ x: rc.x, z: rc.z, r: 4.5, c: rc.col }); });
       dots.push({ x: p.x, z: p.z, r: 5.5, c: '#ffc933' });
       drawTrackOn($('miniMap'), r.tr, dots, 5);
     }
@@ -5659,15 +5263,14 @@
     Sound.quiet(); Sound.duck(true);
     $('ovTitle').textContent = '일시정지';
     $('ovDaily').hidden = true; $('ovCoins').hidden = true;
-    $('ovList').innerHTML = ''; $('ovInfo').textContent = race.multi ? '멀티 레이스는 다른 사람들이 계속 달리고 있어요.' : ''; $('ovAch').innerHTML = ''; $('ovRec').hidden = true;
-    setOvButtons(race.multi ? 'multi-pause' : 'pause');
+    $('ovList').innerHTML = ''; $('ovInfo').textContent = ''; $('ovAch').innerHTML = ''; $('ovRec').hidden = true;
+    setOvButtons('pause');
     $('raceOverlay').hidden = false;
   }
   function resumeRace() { if (!race) return; race.paused = false; race.last = performance.now(); $('raceOverlay').hidden = true; Sound.duck(false); if (race.engine && !(profile && profile.sound === false)) race.engine.setMuted(false); }
 
   function leaveRace(to) {
     stopRace();
-    mpLeave();
     Sound.music('menu');
     if (to === 'maps') { $('mapPage').hidden = false; openMapSelect(); }
     else { $('home').hidden = false; renderHome(); resize(); }
@@ -5782,16 +5385,8 @@
     window.removeEventListener('pointerdown', audioKick, true); window.removeEventListener('keydown', audioKick, true);
   }
   window.addEventListener('pointerdown', audioKick, true); window.addEventListener('keydown', audioKick, true);
-  $('multiBtn').addEventListener('click', openMulti);
-  $('mpBack').addEventListener('click', closeMulti);
-  $('mpCreate').addEventListener('click', function () { mpEnter(mpCode(), true); });
-  $('mpJoinBtn').addEventListener('click', function () { mpEnter($('mpCodeIn').value, false); });
-  $('mpCodeIn').addEventListener('keydown', function (e) { if (e.key === 'Enter') mpEnter(this.value, false); });
-  $('mpLeaveBtn').addEventListener('click', function () { mpLeave(); mpRender(); });
-  $('mpGo').addEventListener('click', mpStart);
-  $('ovLobby').addEventListener('click', mpBackToLobby);
   $('ovResume').addEventListener('click', resumeRace);
-  $('ovRetry').addEventListener('click', function () { if (race) startRace(race.map.id, race.opts && !race.opts.multi ? race.opts : undefined); });
+  $('ovRetry').addEventListener('click', function () { if (race) startRace(race.map.id, race.opts); });
   $('ovMaps').addEventListener('click', function () { leaveRace('maps'); });
   $('ovHome').addEventListener('click', function () { leaveRace('home'); });
   $('racePause').addEventListener('click', function () { if (race && !race.paused) showPause(); });

@@ -568,6 +568,7 @@
     .race-overlay:has(#ovList li) .ov-side > p { margin: 8px 0 0; }
   }
   /* 작은 화면: 각 화면을 (100% / 배율) 크기로 그린 뒤 배율만큼 줄여서 화면에 꼭 맞게 */
+  .mp-note { font-size: 12.5px; opacity: 0.85; }
   .ui-scale { position: absolute; inset: 0; pointer-events: none; }
   .ui-scale .race-overlay, .ui-scale .tut { pointer-events: auto; }
   .ui-small .screen, .ui-small .setup, .ui-small .garage-page, .ui-small .map-page, .ui-small .ui-scale, .ui-small .set-wrap, .ui-small .car-info-wrap {
@@ -757,6 +758,7 @@
     <button class="btn-primary btn-small" id="mpCreate" type="button">방 만들기</button>
     <div class="mp-joinrow"><input id="mpCodeIn" maxlength="8" placeholder="방 코드" autocomplete="off" aria-label="방 코드"><button class="btn-outline" id="mpJoinBtn" type="button">참가</button></div>
     <p class="mp-dim" id="mpStatus"></p>
+    <p class="mp-dim mp-note" id="mpP2PNote" hidden>친구 기기와 직접 연결해요. 방을 만든 사람이 나가면 방이 끝나요. 일부 와이파이나 휴대폰 데이터에서는 연결이 안 될 수 있어요.</p>
   </section>
   <section class="mp-box panel" id="mpLobby" hidden>
     <div class="mp-code">방 코드 <b id="mpCodeTxt"></b></div>
@@ -769,6 +771,7 @@
     </div>
     <p class="mp-dim" id="mpWait"></p>
     <button class="btn-outline" id="mpLeaveBtn" type="button">방 나가기</button>
+    <p class="mp-dim mp-note" id="mpP2PNote2" hidden>방을 만든 사람이 나가면 방이 끝나요.</p>
   </section>
 </main>
 
@@ -4173,12 +4176,136 @@
   /* claude.ai에 로그인해서 이 게임 링크로 들어왔을 때만 켜짐. 안 되면 혼자 하는 게임은 그대로 */
   var NET = { db: null, uid: null, board: {}, room: null };
   var MP = { room: null, code: '', lastEpoch: -1, hostSeen: false, unsub: null, joinedAt: 0 };
+  /* ---- 멀티플레이 (Claude 밖, 예: GitHub 사이트): 방 코드로 기기끼리 직접 연결 (PeerJS 무료 서버로 서로를 찾음) ----
+     방을 만든 사람의 기기가 중계소가 되어 모두의 상태를 받아서 다른 사람에게 나눠 줌 (최대 8명).
+     Claude 방 기능과 같은 모양(join → presence / onPeers / peers / leave)이라 아래 멀티 코드는 그대로 씀 */
+  var P2P_LIB = 'https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js';
+  function p2pLoad() {
+    if (window.Peer) return Promise.resolve();
+    if (p2pLoad.p) return p2pLoad.p;
+    p2pLoad.p = new Promise(function (res, rej) {
+      var s = document.createElement('script'); s.src = P2P_LIB; s.async = true;
+      s.onload = function () { if (window.Peer) res(); else { p2pLoad.p = null; rej(new Error('연결 도구를 불러오지 못했어요. 인터넷 연결을 확인해 주세요.')); } };
+      s.onerror = function () { p2pLoad.p = null; rej(new Error('연결 도구를 불러오지 못했어요. 인터넷 연결을 확인해 주세요.')); };
+      document.head.appendChild(s);
+    });
+    return p2pLoad.p;
+  }
+  function p2pOpts() { var o = window.CRAZY_PEER_OPTS; return o && typeof o === 'object' ? o : {}; }   // 보통은 비어 있음 = PeerJS 무료 서버 (시험할 때만 바꿈)
+  function p2pClean(o) {                                                 // 다른 기기에서 온 값: 이상한 키는 버림
+    var r = {}; if (!o || typeof o !== 'object') return r;
+    Object.keys(o).forEach(function (k) { if (k !== '__proto__' && k !== 'constructor' && k !== 'prototype') r[k] = o[k]; });
+    return r;
+  }
+  var P2PLobby = { p2p: true, join: function (name, asHost) {
+    var code = String(name).replace(/^race-/, '');
+    return p2pLoad().then(function () { return p2pRoom(code, !!asHost); });
+  } };
+  function p2pRoom(code, asHost) {
+    var HUB = 'crazy-racing-v1-' + code;
+    return new Promise(function (resolve, reject) {
+      var peer, me = null, done = false, closed = false, hubConn = null, lastHub = Date.now();
+      var conns = {}, last = {}, peers = {}, myPres = {}, subs = [], errSubs = [], timers = [];
+      function cleanup() { timers.forEach(function (t) { clearInterval(t); clearTimeout(t); }); timers = []; try { if (peer) peer.destroy(); } catch (e) {} }
+      function fail(msg) { if (done) return; done = true; closed = true; cleanup(); reject(new Error(msg)); }
+      function notify() { subs.slice().forEach(function (f) { try { f(); } catch (e) {} }); }
+      function lost() { if (closed) return; closed = true; cleanup(); errSubs.slice().forEach(function (f) { try { f(); } catch (e) {} }); }
+      function send(c, m) { try { if (c && c.open) c.send(m); } catch (e) {} }
+      function merge(id, patch) { var e = peers[id] || (peers[id] = { presence: {}, at: 0 }); Object.assign(e.presence, p2pClean(patch)); e.at = Date.now(); }
+      function others(skip, m) { Object.keys(conns).forEach(function (id) { if (id !== skip) send(conns[id], m); }); }
+      var room = {
+        presence: function (patch) {
+          if (closed || !patch || typeof patch !== 'object') return Promise.resolve();
+          Object.assign(myPres, patch); merge(me, patch);
+          if (asHost) others(null, { t: 'p', id: me, patch: patch }); else send(hubConn, { t: 'p', patch: patch });
+          notify(); return Promise.resolve();
+        },
+        peers: function () {
+          return Object.keys(peers).map(function (id) { var e = peers[id]; return { peer: id, kind: 'viewer', isMe: id === me, sameTab: id === me, presence: e.presence, updatedAt: e.at }; });
+        },
+        onPeers: function (fn, onErr) {
+          subs.push(fn); if (onErr) errSubs.push(onErr); setTimeout(function () { if (!closed) fn(); }, 0);
+          return function () { subs = subs.filter(function (f) { return f !== fn; }); errSubs = errSubs.filter(function (f) { return f !== onErr; }); };
+        },
+        leave: function () { if (!closed) { closed = true; cleanup(); } return Promise.resolve(); }
+      };
+      var Peer = window.Peer;
+      if (asHost) {                                                      // 방장: 방 코드 이름으로 중계소를 엶
+        try { peer = new Peer(HUB, p2pOpts()); } catch (e) { fail('이 기기에서는 직접 연결을 쓸 수 없어요.'); return; }
+        var drop = function (cid) {
+          if (!conns[cid] && !peers[cid]) return;
+          delete conns[cid]; delete last[cid]; delete peers[cid];
+          others(null, { t: 'bye', id: cid }); notify();
+        };
+        peer.on('open', function (id) {
+          me = id; merge(me, myPres); done = true; resolve(room);
+          timers.push(setInterval(function () {
+            var now = Date.now();
+            Object.keys(conns).forEach(function (cid) { send(conns[cid], { t: 'k' }); if (now - (last[cid] || now) > 7000) drop(cid); });
+          }, 1500));
+        });
+        peer.on('connection', function (c) {
+          c.on('open', function () {
+            if (closed) { c.close(); return; }
+            if (Object.keys(conns).length >= 7) { send(c, { t: 'full' }); setTimeout(function () { try { c.close(); } catch (e) {} }, 400); return; }
+            conns[c.peer] = c; last[c.peer] = Date.now();
+          });
+          c.on('data', function (m) {
+            var cid = c.peer; if (!m || typeof m !== 'object' || conns[cid] !== c) return;
+            last[cid] = Date.now();
+            if (m.t === 'hello') {
+              merge(cid, m.presence);
+              var snap = {}; Object.keys(peers).forEach(function (id) { snap[id] = peers[id].presence; });
+              send(c, { t: 'all', peers: snap });
+              others(cid, { t: 'p', id: cid, patch: p2pClean(m.presence) }); notify();
+            } else if (m.t === 'p' && peers[cid] && m.patch && typeof m.patch === 'object') {
+              var pt = p2pClean(m.patch); merge(cid, pt); others(cid, { t: 'p', id: cid, patch: pt }); notify();
+            }
+          });
+          c.on('close', function () { if (conns[c.peer] === c) drop(c.peer); });
+          c.on('error', function () { if (conns[c.peer] === c) drop(c.peer); });
+        });
+        peer.on('disconnected', function () { if (!closed) { try { peer.reconnect(); } catch (e) {} } });   // 찾기 서버만 끊긴 것: 이미 연결된 친구는 그대로
+        peer.on('error', function (err) {
+          if (!done) fail(err && err.type === 'unavailable-id' ? '이 방 코드는 이미 쓰이고 있어요. 방을 다시 만들어 주세요.' : '연결 서버에 접속하지 못했어요. 인터넷 연결을 확인해 주세요.');
+        });
+      } else {                                                           // 참가자: 방장의 중계소에 연결
+        try { peer = new Peer(p2pOpts()); } catch (e) { fail('이 기기에서는 직접 연결을 쓸 수 없어요.'); return; }
+        timers.push(setTimeout(function () { fail('방에 연결하지 못했어요. 코드를 확인하고 다시 해 주세요. 와이파이나 데이터 환경에 따라 연결이 안 될 수도 있어요.'); }, 20000));
+        peer.on('open', function (id) {
+          me = id;
+          var c = hubConn = peer.connect(HUB, { reliable: true });
+          c.on('open', function () { send(c, { t: 'hello', presence: myPres }); });
+          c.on('data', function (m) {
+            if (!m || typeof m !== 'object') return;
+            lastHub = Date.now();
+            if (m.t === 'all' && m.peers && typeof m.peers === 'object') {
+              Object.keys(m.peers).forEach(function (id) { if (id !== me) merge(id, m.peers[id]); });
+              merge(me, myPres);
+              if (!done) {
+                done = true; resolve(room);
+                timers.push(setInterval(function () { send(hubConn, { t: 'k' }); if (Date.now() - lastHub > 7000) lost(); }, 1500));
+              }
+              notify();
+            } else if (m.t === 'p' && typeof m.id === 'string' && m.id !== me && m.patch && typeof m.patch === 'object') { merge(m.id, m.patch); notify(); }
+            else if (m.t === 'bye' && typeof m.id === 'string' && m.id !== me) { delete peers[m.id]; notify(); }
+            else if (m.t === 'full') fail('방이 꽉 찼어요 (최대 8명).');
+          });
+          c.on('close', function () { if (!done) fail('방에 연결하지 못했어요.'); else lost(); });
+          c.on('error', function () { if (!done) fail('방에 연결하지 못했어요.'); });
+        });
+        peer.on('error', function (err) {
+          if (!done) fail(err && err.type === 'peer-unavailable' ? '그 코드의 방을 찾을 수 없어요. 코드를 다시 확인해 주세요.' : '연결 서버에 접속하지 못했어요. 인터넷 연결을 확인해 주세요.');
+        });
+      }
+    });
+  }
   function netInit() {
-    if (!window.claude || typeof window.claude.use !== 'function') return;
+    if (!window.claude || typeof window.claude.use !== 'function') { NET.room = P2PLobby; return; }
     window.claude.use('user').then(function (u) { return u ? u.id() : null; }).catch(function () { return null; })
       .then(function (id) { NET.uid = id || null; return window.claude.use('db'); }).catch(function () { return null; })
       .then(function (db) { if (!db || !NET.uid) return; NET.db = db; subscribeBoard(); syncMyRecords(); });
-    window.claude.use('room').then(function (room) { NET.room = room || null; mpRender(); }).catch(function () {});
+    window.claude.use('room').then(function (room) { NET.room = room || P2PLobby; mpRender(); }).catch(function () { NET.room = P2PLobby; mpRender(); });
   }
   function isMapId(id) { return MAPS.some(function (m) { return m.id === id; }); }
   function fmtRec(map, t) { return map.kind === 'drag' ? t.toFixed(3) + '초' : fmtTime(t); }
@@ -4290,15 +4417,16 @@
     if (!NET.room || MP.room) return;
     code = String(code || '').toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 8);
     if (code.length < 3) { toast('방 코드를 확인해 주세요.'); return; }
-    $('mpStatus').textContent = '방에 들어가는 중…';
-    NET.room.join('race-' + code).then(function (rm) {
+    var p2p = !!NET.room.p2p;
+    $('mpStatus').textContent = p2p ? (asHost ? '방을 여는 중…' : '방에 연결하는 중… (최대 20초)') : '방에 들어가는 중…';
+    (p2p ? NET.room.join('race-' + code, !!asHost) : NET.room.join('race-' + code)).then(function (rm) {
       MP.room = rm; MP.code = code; MP.lastEpoch = -1; MP.hostSeen = !!asHost; MP.joinedAt = Date.now();
       var st = mpMeState(); st.host = !!asHost; st.race = null; st.start = null;
       rm.presence(st).catch(function () {});
       MP.unsub = rm.onPeers(mpOnPeers, function () { toast('방 연결이 끊겼어요.'); mpLeave(); mpRender(); });
       $('mpStatus').textContent = '';
       mpRender();
-    }).catch(function (e) { $('mpStatus').textContent = '방에 들어갈 수 없어요. 잠시 후 다시 해 주세요.'; });
+    }).catch(function (e) { $('mpStatus').textContent = (p2p && e && e.message) ? e.message : '방에 들어갈 수 없어요. 잠시 후 다시 해 주세요.'; });
   }
   function mpLeave() {
     if (MP.unsub) { MP.unsub(); MP.unsub = null; }
@@ -4343,6 +4471,7 @@
     if ($('multiPage').hidden) return;
     var avail = !!NET.room;
     $('mpNA').hidden = avail; $('mpJoin').hidden = !avail || !!MP.room; $('mpLobby').hidden = !MP.room;
+    $('mpP2PNote').hidden = $('mpP2PNote2').hidden = !(NET.room && NET.room.p2p);
     if (!MP.room) return;
     $('mpCodeTxt').textContent = MP.code.toUpperCase();
     var list = $('mpList'); list.innerHTML = '';

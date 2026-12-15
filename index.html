@@ -461,9 +461,10 @@
   .touch { display: none; position: absolute; left: 0; right: 0; bottom: calc(14px + env(safe-area-inset-bottom, 0px)); padding: 0 14px; justify-content: space-between; align-items: flex-end; pointer-events: none; }
   .touch .tl, .touch .tr { display: flex; gap: 12px; align-items: flex-end; }
   .touch .tl { margin-left: calc(60px + env(safe-area-inset-left, 0px)); }
+  .touch .tr { gap: 28px; margin-right: calc(40px + env(safe-area-inset-right, 0px)); }
   .touch button { pointer-events: auto; border: 2px solid rgba(255, 255, 255, 0.45); color: #fff; touch-action: none; -webkit-touch-callout: none; user-select: none; -webkit-user-select: none; }
-  .touch .tr button { width: 84px; height: 118px; border-radius: 18px; font-size: 15px; font-weight: 700; }
-  #touchBrake { background: rgba(214, 24, 31, 0.42); height: 96px; }
+  .touch .tr button { width: 100px; height: 140px; border-radius: 20px; font-size: 17px; font-weight: 700; }
+  #touchBrake { background: rgba(214, 24, 31, 0.42); height: 114px; }
   #touchGas { background: rgba(31, 157, 85, 0.45); }
   .touch button.on { background: rgba(255, 201, 51, 0.65); transform: scale(0.96); }
   .steer { pointer-events: auto; width: 190px; height: 190px; touch-action: none; -webkit-user-select: none; user-select: none; border-radius: 50%; background: rgba(0, 0, 0, 0.28); }
@@ -483,7 +484,7 @@
   .race-keys { bottom: calc(78px + env(safe-area-inset-bottom, 0px)); }
   .race.fpv .race-keys { bottom: 10px; }
   @media (pointer: coarse) { .race-keys { display: none; } }
-  @media (pointer: coarse) and (orientation: portrait) { .rotate-hint { display: block; } .mini-spd { bottom: calc(192px + env(safe-area-inset-bottom, 0px)); } .steer { width: 160px; height: 160px; } .touch .tl { margin-left: calc(24px + env(safe-area-inset-left, 0px)); } .touch .tr button { width: 72px; } }
+  @media (pointer: coarse) and (orientation: portrait) { .rotate-hint { display: block; } .mini-spd { bottom: calc(192px + env(safe-area-inset-bottom, 0px)); } .steer { width: 160px; height: 160px; } .touch .tl { margin-left: calc(24px + env(safe-area-inset-left, 0px)); } .touch .tr { gap: 24px; margin-right: calc(16px + env(safe-area-inset-right, 0px)); } .touch .tr button { width: 86px; } }
   .cluster { position: absolute; left: 14px; bottom: 14px; width: 212px; height: 212px; filter: drop-shadow(0 6px 18px rgba(0, 0, 0, 0.45)); }
   .cluster canvas { width: 100%; height: 100%; display: block; }
   .cl-center { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; padding-top: 4px; text-align: center; }

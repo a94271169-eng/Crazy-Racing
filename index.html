@@ -3,6 +3,24 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="크레이지 레이싱">
+<meta name="theme-color" content="#0b1430">
+<script>
+(function () {                    /* 홈 화면 아이콘: 그림 파일 대신 여기서 그려서 넣음 */
+  try {
+    var c = document.createElement('canvas'); c.width = c.height = 180; var x = c.getContext('2d');
+    x.fillStyle = '#0b1430'; x.fillRect(0, 0, 180, 180);
+    for (var i = 0; i < 180; i += 44) { x.fillStyle = '#e5322d'; x.fillRect(i, 0, 22, 18); x.fillStyle = '#f4f2ec'; x.fillRect(i + 22, 0, 22, 18); }
+    for (var j = 0; j < 20; j++) for (var k = 0; k < 2; k++) { x.fillStyle = (j + k) % 2 ? '#f4f2ec' : '#0b1430'; x.fillRect(j * 9, 162 + k * 9, 9, 9); }
+    x.font = 'italic 900 82px "Arial Black", "Helvetica Neue", Arial, sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle';
+    x.fillStyle = '#7a5a00'; x.fillText('CR', 95, 95); x.fillStyle = '#ffc933'; x.fillText('CR', 90, 90);
+    var l = document.createElement('link'); l.rel = 'apple-touch-icon'; l.href = c.toDataURL('image/png'); document.head.appendChild(l);
+  } catch (e) {}
+})();
+</script>
 <script>
 (function () {                    /* 휴대폰처럼 작은 화면에서는 버튼·글자·패널을 화면에 맞게 줄임 (PC 큰 화면은 그대로) */
   function fit() {
@@ -39,8 +57,8 @@
     --plate-ink: #15171a;
     --error: #ff8a80;
     box-sizing: border-box;
-    padding-top: env(safe-area-inset-top, 0px);
-    padding-bottom: env(safe-area-inset-bottom, 0px);
+    --sa-t: env(safe-area-inset-top, 0px); --sa-r: env(safe-area-inset-right, 0px);     /* 노치·다이나믹 아일랜드·홈 막대에 가리는 부분 */
+    --sa-b: env(safe-area-inset-bottom, 0px); --sa-l: env(safe-area-inset-left, 0px);
     --display: 'Black Han Sans', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
     --body: 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
   }
@@ -66,6 +84,7 @@
   }
 
   :root { --coin: #ffd166; --coin-ink: #ffe3a1; --ui: 1; --vw: calc(1vw / var(--ui)); --vh: calc(1vh / var(--ui)); }
+  @supports (height: 1dvh) { :root { --vh: calc(1dvh / var(--ui)); } }   /* 아이폰 사파리: 주소창을 뺀 실제로 보이는 높이 */
   @media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) { --coin: #9a5b00; --coin-ink: #6b3f00; } }
   :root[data-theme="light"] { --coin: #9a5b00; --coin-ink: #6b3f00; }
 
@@ -110,7 +129,7 @@
   .gbg::after { content: ""; position: absolute; inset: 0; pointer-events: none;
     background: radial-gradient(75% 70% at 50% 50%, transparent 55%, rgba(0, 0, 0, 0.5) 100%); }
 
-  .screen { position: absolute; inset: 0; display: flex; flex-direction: column;
+  .screen { position: absolute; inset: var(--sa-t) var(--sa-r) var(--sa-b) var(--sa-l); display: flex; flex-direction: column;
     padding: 14px clamp(12px, calc(3 * var(--vw)), 32px) 18px; }
   .panel { background: var(--panel); border: 1px solid var(--panel-border);
     backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
@@ -134,6 +153,11 @@
   @media (max-width: 640px) { .coin-box { height: 40px; padding: 0 9px; font-size: 14px; } .coin-box b { font-size: 17px; } }
   .music-btn { width: 44px; height: 44px; border-radius: 14px; cursor: pointer; font-size: 18px; flex: none; }
   .music-btn.off, .rh-mus.off { opacity: 0.45; text-decoration: line-through; }
+  .music-btn svg { width: 22px; height: 22px; display: block; margin: auto; }
+  .fsg-steps { margin: 10px 0 6px; padding-left: 22px; font-size: 14px; line-height: 1.65; }
+  .fsg-steps li { margin-bottom: 4px; }
+  .fsg-steps b { color: var(--text); background: rgba(255, 201, 51, 0.35); padding: 0 4px; border-radius: 4px; }
+  .fsg-share { display: inline-block; width: 18px; height: 18px; vertical-align: -3px; }
   .daily { position: absolute; left: clamp(12px, calc(3 * var(--vw)), 32px); top: 96px; z-index: 2; width: min(300px, calc(46 * var(--vw))); padding: 10px 12px; border-radius: 14px; display: grid; gap: 6px; }
   .daily.done { border-color: rgba(70, 200, 120, 0.6); }
   .dl-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; font-size: 14px; }
@@ -201,7 +225,7 @@
   .toast.show { visibility: visible; }
 
   /* ---------- 닉네임 화면 ---------- */
-  .setup { position: absolute; inset: 0; display: grid; place-items: center; padding: 16px; overflow-y: auto; }
+  .setup { position: absolute; inset: var(--sa-t) var(--sa-r) var(--sa-b) var(--sa-l); display: grid; place-items: center; padding: 16px; overflow-y: auto; }
   .card { width: min(440px, 100%); padding: 28px clamp(20px, calc(5 * var(--vw)), 32px) 26px; border-radius: 22px; text-align: center; }
   .preview { width: 84px; height: 84px; margin: 0 auto 10px; border-radius: 20px; display: grid; place-items: center;
     background: color-mix(in srgb, var(--text) 10%, transparent); }
@@ -232,7 +256,7 @@
     font-size: 14px; padding: 8px 12px; text-decoration: underline; text-underline-offset: 3px; }
 
   /* ---------- 보관함 페이지 ---------- */
-  .garage-page { position: absolute; inset: 0; overflow-y: auto; padding: 14px clamp(12px, calc(3 * var(--vw)), 32px) 24px; }
+  .garage-page { position: absolute; inset: var(--sa-t) var(--sa-r) var(--sa-b) var(--sa-l); overflow-y: auto; padding: 14px clamp(12px, calc(3 * var(--vw)), 32px) 24px; }
   .gp-head { display: flex; align-items: center; gap: 16px; margin-bottom: 20px; }
   .back { display: flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: 14px; cursor: pointer; font-size: 15px; font-weight: 700; }
   .back:hover { border-color: var(--accent); }
@@ -282,7 +306,7 @@
   .vcard.clickable { cursor: pointer; }
   .vcard.clickable:hover { border-color: var(--accent); }
   .vcard.clickable:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
-  .set-wrap { position: fixed; inset: 0; z-index: 40; background: rgba(0, 0, 0, 0.55); display: grid; place-items: center; padding: 16px; }
+  .set-wrap { position: fixed; inset: 0; z-index: 40; background: rgba(0, 0, 0, 0.55); display: grid; place-items: center; padding: calc(16px + var(--sa-t) / var(--ui)) calc(16px + var(--sa-r) / var(--ui)) calc(16px + var(--sa-b) / var(--ui)) calc(16px + var(--sa-l) / var(--ui)); }
   .set-box { position: relative; width: min(520px, 100%); max-height: calc(92 * var(--vh)); overflow-y: auto; border-radius: 20px; padding: 20px 20px 16px; }
   .set-box h2 { margin: 0 0 4px; font-family: var(--display); font-weight: 400; font-size: 28px; }
   .set-box h3 { margin: 16px 0 8px; font-size: 13px; font-weight: 700; color: var(--accent); }
@@ -314,7 +338,7 @@
   .fps { padding: 3px 8px; border-radius: 8px; font-size: 12px; font-variant-numeric: tabular-nums; pointer-events: none; }
   .race.no-touch-ui .touch, .race.no-touch-ui .mini-spd { display: none !important; }
   .race.no-touch-ui .cluster:not([hidden]) { display: block !important; }
-  .car-info-wrap { position: fixed; inset: 0; z-index: 30; background: rgba(0, 0, 0, 0.55); display: grid; place-items: center; padding: 16px; }
+  .car-info-wrap { position: fixed; inset: 0; z-index: 30; background: rgba(0, 0, 0, 0.55); display: grid; place-items: center; padding: calc(16px + var(--sa-t) / var(--ui)) calc(16px + var(--sa-r) / var(--ui)) calc(16px + var(--sa-b) / var(--ui)) calc(16px + var(--sa-l) / var(--ui)); }
   .car-info { position: relative; width: min(600px, 100%); max-height: calc(92 * var(--vh)); overflow-y: auto; border-radius: 20px; }
   .ci-close { position: absolute; top: 10px; right: 10px; z-index: 2; width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--panel-border); background: var(--panel); color: var(--text); cursor: pointer; font-size: 16px; }
   .ci-thumb { aspect-ratio: 16 / 8; background: radial-gradient(75% 70% at 50% 85%, rgba(190, 215, 255, 0.32) 0, transparent 70%), rgba(0, 0, 0, 0.28); display: grid; place-items: center; }
@@ -365,7 +389,7 @@
   .btn-small { width: auto; padding: 10px 28px; font-size: 18px; }
 
   /* ---------- 맵 선택 ---------- */
-  .map-page { position: absolute; inset: 0; overflow-y: auto; padding: 14px clamp(12px, calc(3 * var(--vw)), 32px) 24px; }
+  .map-page { position: absolute; inset: var(--sa-t) var(--sa-r) var(--sa-b) var(--sa-l); overflow-y: auto; padding: 14px clamp(12px, calc(3 * var(--vw)), 32px) 24px; }
   .map-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 16px; }
   .mapcard { border-radius: 18px; overflow: hidden; display: flex; flex-direction: column; }
   .mapprev { width: 100%; height: auto; aspect-ratio: 320 / 190; display: block;
@@ -444,10 +468,10 @@
   .raceflash { position: absolute; left: 50%; top: 22%; transform: translateX(-50%); font-family: var(--display); font-size: clamp(24px, calc(5 * var(--vw)), 42px); color: var(--accent); text-shadow: 0 3px 16px rgba(0, 0, 0, 0.6); pointer-events: none; white-space: nowrap; }
   .wrongway { position: absolute; left: 50%; top: 30%; transform: translateX(-50%); background: #d6181f; color: #fff; padding: 8px 18px; border-radius: 999px; font-weight: 700; pointer-events: none; }
   .race-keys { position: absolute; bottom: 10px; left: 0; right: 0; text-align: center; font-size: 12px; color: #e8f1ff; text-shadow: 0 1px 6px rgba(0, 0, 0, 0.7); pointer-events: none; margin: 0; }
-  .touch { display: none; position: absolute; left: 0; right: 0; bottom: calc(14px + env(safe-area-inset-bottom, 0px)); padding: 0 14px; justify-content: space-between; align-items: flex-end; pointer-events: none; }
+  .touch { display: none; position: absolute; left: 0; right: 0; bottom: 14px; padding: 0 14px; justify-content: space-between; align-items: flex-end; pointer-events: none; }
   .touch .tl, .touch .tr { display: flex; gap: 12px; align-items: flex-end; }
-  .touch .tl { margin-left: calc(60px + env(safe-area-inset-left, 0px)); }
-  .touch .tr { gap: 28px; margin-right: calc(40px + env(safe-area-inset-right, 0px)); }
+  .touch .tl { margin-left: 60px; }
+  .touch .tr { gap: 28px; margin-right: 40px; }
   .touch button { pointer-events: auto; border: 2px solid rgba(255, 255, 255, 0.45); color: #fff; touch-action: none; -webkit-touch-callout: none; user-select: none; -webkit-user-select: none; }
   .touch .tr button { width: 100px; height: 140px; border-radius: 20px; font-size: 17px; font-weight: 700; }
   #touchBrake { background: rgba(214, 24, 31, 0.42); height: 114px; }
@@ -456,7 +480,7 @@
   .steer { pointer-events: auto; width: 190px; height: 190px; touch-action: none; -webkit-user-select: none; user-select: none; border-radius: 50%; background: rgba(0, 0, 0, 0.28); }
   .steer svg { width: 100%; height: 100%; display: block; }
   .steer.spring #twg { transition: transform 0.18s ease-out; }
-  .mini-spd { display: none; position: absolute; left: 50%; bottom: calc(18px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); align-items: baseline; gap: 6px;
+  .mini-spd { display: none; position: absolute; left: 50%; bottom: 18px; transform: translateX(-50%); align-items: baseline; gap: 6px;
     padding: 6px 14px; border-radius: 14px; background: rgba(8, 12, 24, 0.62); border: 1px solid rgba(232, 241, 255, 0.22); color: #fff; pointer-events: none; }
   .mini-spd b { font-family: var(--display); font-weight: 400; font-size: 30px; font-variant-numeric: tabular-nums; min-width: 2.2em; text-align: right; }
   .mini-spd span { font-size: 12px; color: #9fb3d9; }
@@ -467,10 +491,10 @@
   .cluster { display: none !important; }
   .mini-spd { display: flex; }
   .race.fpv .mini-spd { display: none; }                                  /* 1인칭은 실내 계기판이 있음 */
-  .race-keys { bottom: calc(78px + env(safe-area-inset-bottom, 0px)); }
+  .race-keys { bottom: 78px; }
   .race.fpv .race-keys { bottom: 10px; }
   @media (pointer: coarse) { .race-keys { display: none; } }
-  @media (pointer: coarse) and (orientation: portrait) { .rotate-hint { display: block; } .mini-spd { bottom: calc(192px + env(safe-area-inset-bottom, 0px)); } .steer { width: 160px; height: 160px; } .touch .tl { margin-left: calc(24px + env(safe-area-inset-left, 0px)); } .touch .tr { gap: 24px; margin-right: calc(16px + env(safe-area-inset-right, 0px)); } .touch .tr button { width: 86px; } }
+  @media (pointer: coarse) and (orientation: portrait) { .rotate-hint { display: block; } .mini-spd { bottom: 192px; } .steer { width: 160px; height: 160px; } .touch .tl { margin-left: 24px; } .touch .tr { gap: 24px; margin-right: 16px; } .touch .tr button { width: 86px; } }
   .cluster { position: absolute; left: 14px; bottom: 14px; width: 212px; height: 212px; filter: drop-shadow(0 6px 18px rgba(0, 0, 0, 0.45)); }
   .cluster canvas { width: 100%; height: 100%; display: block; }
   .cl-center { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; padding-top: 4px; text-align: center; }
@@ -534,7 +558,7 @@
     .rh-snd { right: 160px; }
     .race.tutorial .rh-pause, .race.tutorial .rh-snd, .race.tutorial .rh-cam { top: 12px; }
     .sec-box { top: 182px; } .draft { top: 214px; }
-    .rotate-hint { top: auto; bottom: calc(264px + env(safe-area-inset-bottom, 0px)); }
+    .rotate-hint { top: auto; bottom: 264px; }
   }
   /* 가로로 든 휴대폰(높이가 낮은 화면): 결과 창을 두 칸으로 나눠 한 화면에 */
   @media (max-height: 500px) {
@@ -554,9 +578,12 @@
     .race-overlay:has(#ovList li) .ov-side > p { margin: 8px 0 0; }
   }
   /* 작은 화면: 각 화면을 (100% / 배율) 크기로 그린 뒤 배율만큼 줄여서 화면에 꼭 맞게 */
-  .ui-scale { position: absolute; inset: 0; pointer-events: none; }
+  .ui-scale { position: absolute; inset: var(--sa-t) var(--sa-r) var(--sa-b) var(--sa-l); pointer-events: none; }
   .ui-scale .race-overlay, .ui-scale .tut { pointer-events: auto; }
-  .ui-small .screen, .ui-small .setup, .ui-small .garage-page, .ui-small .map-page, .ui-small .ui-scale, .ui-small .set-wrap, .ui-small .car-info-wrap {
+  .ui-small .screen, .ui-small .setup, .ui-small .garage-page, .ui-small .map-page, .ui-small .ui-scale {
+    inset: auto; left: var(--sa-l); top: var(--sa-t); right: auto; bottom: auto; transform: scale(var(--ui)); transform-origin: 0 0;
+    width: calc((100% - var(--sa-l) - var(--sa-r)) / var(--ui)); height: calc((100% - var(--sa-t) - var(--sa-b)) / var(--ui)); }
+  .ui-small .set-wrap, .ui-small .car-info-wrap {
     inset: auto; left: 0; top: 0; right: auto; bottom: auto; width: calc(100% / var(--ui)); height: calc(100% / var(--ui)); transform: scale(var(--ui)); transform-origin: 0 0; }
   .ui-small .toast { top: calc(92px * var(--ui)); transform: translateX(-50%) scale(var(--ui)); transform-origin: 50% 0; }
 </style>
@@ -613,6 +640,7 @@
     </button>
     <div class="hud-r">
     <div class="coin-box panel" id="coinBox" title="코인: 레이스 완주 20 · 기록 단축 10 · 업적 30">🪙 <b id="coinNum">0</b></div>
+    <button class="music-btn panel" id="fsBtn" type="button" aria-label="전체 화면" title="전체 화면" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
     <button class="music-btn panel" id="settingsBtn" type="button" aria-label="설정">⚙️</button>
     <button class="music-btn panel" id="musicBtn" type="button" aria-label="배경 음악 끄기">🎵</button>
     <div class="levelbox panel">
@@ -890,6 +918,21 @@
   </div>
 </main>
 
+<div class="set-wrap" id="fsGuide" hidden>
+  <section class="set-box panel" role="dialog" aria-modal="true" aria-labelledby="fsgTitle">
+    <button class="ci-close" id="fsgClose" type="button" aria-label="안내 닫기">✕</button>
+    <h2 id="fsgTitle">아이폰에서 전체 화면으로 하기</h2>
+    <p class="set-note">아이폰 사파리는 웹페이지를 버튼 하나로 전체 화면으로 바꾸지 못하게 막아 두었어요. 대신 <b>홈 화면에 추가</b>해서 열면 주소창 없이 앱처럼 전체 화면으로 할 수 있어요.</p>
+    <ol class="fsg-steps">
+      <li>사파리 아래쪽(가로 화면이면 위쪽)에 있는 <b>공유 버튼</b> <svg class="fsg-share" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="공유 버튼 모양"><path d="M12 3v12M8 7l4-4 4 4M6 11H5v10h14V11h-1"/></svg>을 눌러요. 안 보이면 주소창의 <b>···</b>을 눌러요.</li>
+      <li>목록에서 <b>홈 화면에 추가</b>를 눌러요. 안 보이면 목록을 아래로 내려 보세요.</li>
+      <li><b>웹 앱으로 열기</b>가 보이면 켜 두고, 오른쪽 위 <b>추가</b>를 눌러요.</li>
+      <li>홈 화면에 생긴 <b>크레이지 레이싱</b> 아이콘으로 실행하면 전체 화면이에요.</li>
+    </ol>
+    <p class="set-note">홈 화면 앱은 사파리와 저장 공간이 따로라서, 사파리에서 모은 기록·코인·차는 옮겨지지 않아요.</p>
+    <div class="set-foot"><span></span><button class="btn-primary btn-small" id="fsgDone" type="button">알겠어요</button></div>
+  </section>
+</div>
 <div class="set-wrap" id="settingsModal" hidden>
   <section class="set-box panel" role="dialog" aria-modal="true" aria-labelledby="setTitle">
     <button class="ci-close" id="setClose" type="button" aria-label="설정 닫기">✕</button>
@@ -2775,7 +2818,11 @@
   function closeCarInfo() { $('carInfo').hidden = true; infoId = null; }
   $('ciClose').addEventListener('click', closeCarInfo);
   $('ciCloseBtn').addEventListener('click', closeCarInfo);
-  $('ovFull').addEventListener('click', function () { if (fsEl()) exitFS(); else enterFS(); });
+  $('ovFull').addEventListener('click', fsAction);
+  $('fsBtn').addEventListener('click', fsAction);
+  $('fsgClose').addEventListener('click', closeFsGuide); $('fsgDone').addEventListener('click', closeFsGuide);
+  $('fsGuide').addEventListener('click', function (e) { if (e.target === $('fsGuide')) closeFsGuide(); });
+  updateFSBtns();
   $('race').addEventListener('contextmenu', function (e) { e.preventDefault(); });   // 길게 누를 때 메뉴가 뜨지 않게
   $('carInfo').addEventListener('click', function (e) { if (e.target === $('carInfo')) closeCarInfo(); });
   $('ciSelect').addEventListener('click', function () { if (infoId) { selectVehicle(infoId); $('ciSelect').hidden = true; } });
@@ -3290,8 +3337,19 @@
     var ex = document.exitFullscreen || document.webkitExitFullscreen;
     try { if (fsEl() && ex) { var pr = ex.call(document); if (pr && pr.catch) pr.catch(function () {}); } } catch (e) {}
   }
+  function isIOS() { return /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1); }
+  function isStandalone() {                                                  // 홈 화면 앱으로 열렸으면 이미 전체 화면
+    try { return navigator.standalone === true || matchMedia('(display-mode: standalone)').matches || matchMedia('(display-mode: fullscreen)').matches; } catch (e) { return false; }
+  }
+  function inFrame() { try { return window.self !== window.top; } catch (e) { return true; } }
+  function iosGuide() { return !fsOK() && isIOS() && !isStandalone() && !inFrame(); }   // 아이폰 사파리: 홈 화면에 추가하는 방법 안내
+  function fsAvailable() { return fsOK() || iosGuide(); }
+  function fsAction() { if (fsOK()) { if (fsEl()) exitFS(); else enterFS(); } else if (iosGuide()) openFsGuide(); }
+  function openFsGuide() { $('fsGuide').hidden = false; $('fsgDone').focus(); }
+  function closeFsGuide() { $('fsGuide').hidden = true; }
   function updateFSBtns() {
-    $('ovFull').textContent = fsEl() ? '⛶ 전체 화면 끄기' : '⛶ 전체 화면';
+    $('fsBtn').hidden = !(isTouchDevice() && fsAvailable()) || !!fsEl();
+    $('ovFull').textContent = fsEl() ? '⛶ 전체 화면 끄기' : (fsOK() ? '⛶ 전체 화면' : '⛶ 전체 화면 방법');
     if (!$('settingsModal').hidden) renderSettings();
   }
   ['fullscreenchange', 'webkitfullscreenchange'].forEach(function (ev) { document.addEventListener(ev, function () { updateFSBtns(); setTimeout(function () { if (race) sizeRace(); }, 120); }); });
@@ -4220,7 +4278,7 @@
   function setOvButtons(mode) {
     $('ovResume').hidden = mode.indexOf('pause') < 0; $('ovSettings').hidden = mode.indexOf('pause') < 0; $('ovReset').hidden = mode.indexOf('pause') < 0;
     $('ovRetry').hidden = false; $('ovMaps').hidden = false;
-    $('ovFull').hidden = mode.indexOf('pause') < 0 || !fsOK(); updateFSBtns();
+    $('ovFull').hidden = mode.indexOf('pause') < 0 || !fsAvailable(); updateFSBtns();
   }
   netInit();
 
@@ -5319,8 +5377,9 @@
     segButtons('sFps', [[false, '끄기'], [true, '켜기']], s.fps, function (v) { setSet('fps', v); });
     $('sVibRow').hidden = !(touch && canVibrate());
     segButtons('sVib', [[true, '켜기'], [false, '끄기']], s.vib !== false, function (v) { setSet('vib', v); if (v) buzz(40); });
-    $('sFullRow').hidden = !fsOK();
-    segButtons('sFull', [[true, '켜기'], [false, '끄기']], !!fsEl(), function (v) { if (v) enterFS(); else exitFS(); });
+    $('sFullRow').hidden = !fsAvailable();
+    if (fsOK()) segButtons('sFull', [[true, '켜기'], [false, '끄기']], !!fsEl(), function (v) { if (v) enterFS(); else exitFS(); });
+    else { $('sFull').innerHTML = ''; var gb = document.createElement('button'); gb.type = 'button'; gb.className = 'seg-b'; gb.textContent = '방법 보기'; gb.addEventListener('click', openFsGuide); $('sFull').appendChild(gb); }
     $('sFsAutoRow').hidden = !(touch && fsOK());
     segButtons('sFsAuto', [[true, '켜기'], [false, '끄기']], s.fsAuto !== false, function (v) { setSet('fsAuto', v); });
     $('sPhone').hidden = touch || !phoneLink(); if (!$('sPhone').hidden) setupPhoneQR();

@@ -2734,7 +2734,7 @@
                 maps: ['green', 'city'], tip: '코너 전에 브레이크를 눌러 4단 이하로 내리면 코너가 훨씬 쉬워져요.' },
     formula:  { type: '오픈휠 포뮬러', desc: '이 게임에서 가장 빠른 차예요. 가속, 최고 속도, 코너링이 모두 최상급이에요.',
                 pros: ['최고 속도 350km/h로 가장 빨라요', '가속과 코너링도 최상위권이에요'], cons: ['너무 빨라서 코너 전 브레이크 타이밍이 어려워요', '익숙하지 않으면 벽에 자주 닿을 수 있어요'],
-                maps: ['gp', 'desert', 'coast', 'snow'], tip: '긴 직선에서 최고 속도를 내고, 코너 한참 전에 브레이크를 여러 번 눌러 기어를 내리세요.' },
+                maps: ['gp', 'desert', 'coast', 'snow', 'cmhs'], tip: '긴 직선에서 최고 속도를 내고, 코너 한참 전에 브레이크를 여러 번 눌러 기어를 내리세요.' },
     touring:  { type: '와이드바디 레이스카', desc: '큰 리어 윙과 넓은 휀더로 코너를 공략하는 레이스카예요.',
                 pros: ['코너링이 좋아서 꼬불꼬불한 코스에 강해요', '최고 속도 280km/h로 직선도 준수해요'], cons: ['최고 속도는 포뮬러·프로토타입보다 낮아요'],
                 maps: ['city', 'desert', 'snow', 'mountain'], tip: '코너가 많은 야간 도시에서 가장 빛나요.' },
@@ -2749,7 +2749,7 @@
                 maps: ['city', 'green', 'snow', 'mountain'], tip: '직선보다 코너에서 시간을 버는 차예요.' },
     proto:    { type: '내구 레이스 프로토타입', desc: '낮은 코와 긴 꼬리, 캐노피를 가진 내구 레이스용 프로토타입이에요.',
                 pros: ['코너링이 포뮬러 다음으로 좋아요', '최고 속도 330km/h로 매우 빨라요'], cons: ['속도가 빨라 브레이크 타이밍이 중요해요', '포뮬러보다는 가속이 조금 느려요'],
-                maps: ['gp', 'desert', 'coast'], tip: '긴 그랑프리 서킷에서 안정적으로 빠른 기록을 낼 수 있어요.' },
+                maps: ['gp', 'desert', 'coast', 'cmhs'], tip: '긴 그랑프리 서킷에서 안정적으로 빠른 기록을 낼 수 있어요.' },
     muscle:   { type: '머슬카', desc: '긴 보닛과 흰 줄무늬의 머슬카예요. 직선에서 힘차게 밀어붙여요.',
                 pros: ['가속이 강하고 최고 속도 290km/h로 직선이 빨라요', '5단이라 기어 조작이 단순해요'], cons: ['코너링이 가장 둔해서 코너에서 미끄러지기 쉬워요'],
                 maps: ['desert', 'gp'], tip: '코너 전에 일찍 브레이크를 밟고, 코너를 나오면서 힘껏 가속하세요.' },
@@ -2761,7 +2761,7 @@
                 maps: ['green', 'desert'], tip: '긴 직선에서 기어를 끝까지 올리고, 코너 한참 전부터 브레이크를 여러 번 눌러 기어를 내리세요.' },
     electric: { type: '전기 하이퍼카', desc: '물방울 모양의 미래형 전기차예요. 출발하자마자 튀어 나가요.',
                 pros: ['가속이 모든 차 중 가장 빨라요', '최고 속도 320km/h', '2단 기어라 항상 코너링 보조가 켜져 있어요'], cons: ['기어가 2단뿐이라 브레이크로 기어를 내리면 속도가 한 번에 크게 줄어요'],
-                maps: ['desert', 'gp', 'coast'], tip: '브레이크는 짧게 한 번만 눌러도 많이 줄어드니 조심하세요.' }
+                maps: ['desert', 'gp', 'coast', 'cmhs'], tip: '브레이크는 짧게 한 번만 눌러도 많이 줄어드니 조심하세요.' }
   };
 
   function statBar(label, ratio, text) {
@@ -2842,6 +2842,7 @@
     { id: 'green_win', icon: '🌲', title: '그린 서킷 정복', desc: '그린 서킷에서 1위를 하세요', goal: function (s) { return [s.winMaps.green || 0, 1]; }, car: 'truck', xp: 30 },
     { id: 'desert_win', icon: '🏜️', title: '사막의 왕', desc: '사막 질주에서 1위를 하세요', goal: function (s) { return [s.winMaps.desert || 0, 1]; }, car: 'muscle', xp: 50 },
     { id: 'city_win', icon: '🌃', title: '밤의 지배자', desc: '야간 도시에서 1위를 하세요', goal: function (s) { return [s.winMaps.city || 0, 1]; }, car: 'touring', xp: 50 },
+    { id: 'cmhs_win', icon: '🏫', title: '우리 학교 1등', desc: '창원기계공고 맵에서 1위를 하세요', goal: function (s) { return [s.winMaps.cmhs || 0, 1]; }, xp: 40 },
     { id: 'gp_finish', icon: '🏟️', title: '그랑프리 완주', desc: '그랑프리 서킷 3바퀴를 완주하세요', goal: function (s) { return [s.finMaps.gp || 0, 1]; }, car: 'wedge', xp: 60 },
     { id: 'clean', icon: '🧼', title: '클린 드라이버', desc: '벽에 한 번도 닿지 않고 레이스를 완주하세요', goal: function (s) { return [s.cleans, 1]; }, xp: 40 },
     { id: 'speed250', icon: '💨', title: '속도광', desc: '레이스 중 250km/h를 넘기세요', goal: function (s) { return [Math.floor(s.maxKmh), 250]; }, xp: 40 },
@@ -3416,6 +3417,11 @@
       tut: {"c1Out": 0.345, "hpOut": 0.462},
       signs: [[0.035, '엑셀 ↑'], [0.2, '코너 →'], [0.36, '브레이크!'], [0.63, '슬립스트림 연습'], [0.79, '코너 ←']],
       theme: 'day', skyTop: '#5d93d8', skyBottom: '#d8ecff', fog: '#d8ecff', fogNear: 200, fogFar: 1100, ground: '#5f9a4a', road: '#3a3d45', sun: '#fff4dc', hemi: 0.75 },
+    { id: 'cmhs', name: '창원기계공고', desc: '학교 앞 대로에서 정문으로 들어가 본관·실습동·운동장·체육관을 돌고 후문으로 나오는 우리 학교 코스. 구름다리 아래도 지나가요', difficulty: 2, laps: 3, width: 15,
+      pts: [[-120.0,140.0,0],[-115.0,140.0,0],[-110.0,140.0,0],[-105.0,140.0,0],[-100.0,140.0,0],[-95.0,140.0,0],[-90.0,140.0,0],[-85.0,140.0,0],[-80.0,140.0,0],[-75.0,140.0,0],[-70.0,140.0,0],[-65.1,140.0,0],[-60.1,140.0,0],[-55.1,140.0,0],[-50.1,140.0,0],[-45.1,140.0,0],[-40.1,140.0,0],[-35.1,140.0,0],[-30.1,140.0,0],[-25.1,140.0,0],[-20.1,140.0,0],[-15.1,140.0,0],[-10.1,140.0,0],[-5.1,140.0,0],[-0.1,140.0,0],[4.9,140.0,0],[9.9,140.0,0],[14.9,140.0,0],[19.9,140.0,0],[24.9,140.0,0],[29.9,140.0,0],[34.9,140.0,0],[39.9,140.0,0],[44.8,140.0,0],[49.8,140.0,0],[54.8,140.0,0],[59.8,140.0,0],[64.8,140.0,0],[69.8,140.0,0],[74.8,140.0,0],[79.8,140.0,0],[84.8,140.0,0],[89.8,140.0,0],[94.8,140.0,0],[99.8,140.0,0],[104.8,140.0,0],[109.8,140.0,0],[114.8,140.0,0],[119.8,140.0,0],[124.8,140.0,0],[129.8,140.0,0],[134.8,140.0,0],[139.8,140.0,0],[144.8,139.9,0],[149.7,139.0,0],[154.4,137.3,0],[158.7,134.9,0],[162.6,131.8,0],[165.9,128.0,0],[168.6,123.8,0],[170.5,119.2,0],[171.7,114.4,0],[172.0,109.4,0],[172.0,104.4,0],[172.0,99.4,0],[172.0,94.4,0],[172.0,89.4,0],[172.0,84.4,0],[172.0,79.4,0],[172.0,74.4,0],[172.0,69.4,0],[172.0,64.4,0],[172.0,59.4,0],[172.0,54.4,0],[172.0,49.5,0],[172.0,44.5,0],[172.0,39.5,0],[172.0,34.5,0],[172.0,29.5,0],[172.0,24.5,0],[172.0,19.5,0],[172.0,14.5,0],[172.0,9.5,0],[172.0,4.5,0],[172.0,-0.5,0],[172.0,-5.5,0],[172.0,-10.5,0],[172.0,-15.5,0],[172.0,-20.5,0],[172.0,-25.5,0],[172.0,-30.5,0],[172.0,-35.5,0],[172.0,-40.5,0],[171.9,-45.5,0],[171.2,-50.4,0],[169.5,-55.1,0],[166.9,-59.4,0],[163.6,-63.1,0],[159.7,-66.1,0],[155.2,-68.3,0],[150.4,-69.6,0],[145.4,-70.0,0],[140.4,-70.0,0],[135.4,-70.0,0],[130.4,-70.0,0],[125.4,-70.0,0],[120.4,-70.0,0],[115.4,-70.0,0],[110.4,-70.0,0],[105.4,-70.0,0],[100.4,-70.0,0],[95.4,-70.0,0],[90.4,-70.0,0],[85.5,-70.0,0],[80.5,-70.0,0],[75.5,-70.0,0],[70.5,-70.0,0],[65.5,-70.0,0],[60.5,-70.0,0],[55.5,-70.0,0],[50.5,-70.0,0],[45.5,-70.0,0],[40.5,-70.0,0],[35.5,-70.2,0],[30.7,-71.6,0],[26.5,-74.2,0],[23.2,-77.9,0],[21.0,-82.3,0],[20.1,-87.2,0],[20.0,-92.2,0],[20.0,-97.2,0],[20.0,-102.2,0],[20.0,-107.2,0],[20.0,-112.2,0],[20.0,-117.2,0],[20.0,-122.2,0],[20.0,-127.2,0],[20.0,-132.2,0],[20.0,-137.2,0],[20.0,-142.2,0],[20.0,-147.2,0],[20.0,-152.2,0],[20.0,-157.2,0],[19.5,-162.1,0],[17.9,-166.8,0],[15.2,-171.0,0],[11.5,-174.3,0],[7.1,-176.7,0],[2.3,-177.9,0],[-2.7,-178.0,0],[-7.7,-178.0,0],[-12.7,-178.0,0],[-17.7,-178.0,0],[-22.7,-178.0,0],[-27.7,-178.0,0],[-32.7,-178.0,0],[-37.7,-178.0,0],[-42.7,-178.0,0],[-47.7,-178.0,0],[-52.7,-178.0,0],[-57.7,-178.0,0],[-62.7,-178.0,0],[-67.7,-178.0,0],[-72.7,-178.0,0],[-77.7,-177.8,0],[-82.5,-176.5,0],[-86.8,-174.1,0],[-90.4,-170.7,0],[-93.1,-166.5,0],[-94.6,-161.7,0],[-95.0,-156.8,0],[-95.0,-151.8,0],[-95.0,-146.8,0],[-95.0,-141.8,0],[-95.0,-136.8,0],[-95.0,-131.8,0],[-95.0,-126.8,0],[-95.0,-121.8,0],[-95.0,-116.8,0],[-95.0,-111.8,0],[-95.0,-106.8,0],[-95.0,-101.8,0],[-95.0,-96.8,0],[-95.0,-91.8,0],[-95.1,-86.8,0],[-96.1,-82.0,0],[-98.4,-77.5,0],[-101.8,-73.9,0],[-106.1,-71.4,0],[-110.9,-70.1,0],[-115.9,-70.0,0],[-120.9,-70.0,0],[-125.9,-70.0,0],[-130.9,-70.0,0],[-135.9,-70.0,0],[-140.9,-70.0,0],[-145.9,-70.0,0],[-150.9,-70.0,0],[-155.9,-70.0,0],[-160.9,-70.0,0],[-165.9,-70.0,0],[-170.9,-69.9,0],[-175.8,-69.1,0],[-180.3,-67.1,0],[-184.2,-64.0,0],[-187.3,-60.1,0],[-189.2,-55.5,0],[-190.0,-50.6,0],[-190.0,-45.6,0],[-190.0,-40.6,0],[-190.0,-35.6,0],[-190.0,-30.6,0],[-190.0,-25.6,0],[-190.0,-20.6,0],[-190.0,-15.6,0],[-190.0,-10.6,0],[-190.0,-5.6,0],[-190.0,-0.6,0],[-190.0,4.4,0],[-189.6,9.4,0],[-188.5,14.2,0],[-186.9,18.9,0],[-185.2,23.6,0],[-183.6,28.4,0],[-181.9,33.1,0],[-180.3,37.8,0],[-178.7,42.5,0],[-177.8,47.4,0],[-177.7,52.4,0],[-178.4,57.4,0],[-179.8,62.2,0],[-181.3,66.9,0],[-182.7,71.7,0],[-184.2,76.5,0],[-185.7,81.2,0],[-187.2,86.0,0],[-188.7,90.8,0],[-189.8,95.6,0],[-190.0,100.6,0],[-190.0,105.6,0],[-190.0,110.6,0],[-190.0,115.6,0],[-189.8,120.6,0],[-188.7,125.5,0],[-186.5,129.9,0],[-183.3,133.8,0],[-179.4,136.8,0],[-174.8,138.9,0],[-170.0,139.9,0],[-165.0,140.0,0],[-160.0,140.0,0],[-155.0,140.0,0],[-150.0,140.0,0],[-145.0,140.0,0],[-140.0,140.0,0],[-135.0,140.0,0],[-130.0,140.0,0],[-125.0,140.0,0]], ai: 0.78, walls: 'school',
+      rec: [['formula', '가장 빠른 기록이 나와요. 직각 코너가 많으니 브레이크를 일찍 밟으세요'], ['proto', '대로의 긴 직선에서 속도를 내고, 교내 코너에서도 잘 버텨요'],
+            ['electric', '출발 가속이 가장 빨라서 직각 코너를 빠져나올 때마다 앞서 나가요']],
+      theme: 'school', skyTop: '#4f8fdc', skyBottom: '#d6ebff', fog: '#dce9f5', fogNear: 240, fogFar: 1500, ground: '#6c9a4e', road: '#3b3e46', sun: '#fff4dc', hemi: 0.8 },
     { id: 'drag2k', kind: 'drag', name: '드래그 스트립', desc: '곧게 뻗은 2km 직선 도로. 모든 차가 최고 속도까지 낼 수 있어요. 라이벌 없이 혼자 기록에 도전해요', difficulty: 1, laps: 1, width: 18,
       dragLen: 2000, roadLen: 2600, ai: 0,
       rec: [['formula', '최고 속도 350km/h로 2km 끝에서 가장 빨라요'], ['proto', '최고 속도 330km/h, 출발도 빠른 편이에요'], ['electric', '출발 가속이 가장 빨라서 초반에 앞서 나가요']],
@@ -3681,8 +3687,8 @@
     scene.add(new THREE.Mesh(stripGeo(tr, hw, -hw, 0.02, 0.02, function (i) { var f = (i % 6 < 3) ? 1 : 0.93; return [rc[0] * f, rc[1] * f, rc[2] * f]; }), vmat(map.rain ? { roughness: 0.3, metalness: 0.25 } : { roughness: 0.85 })));   // 비: 젖어서 반짝이는 도로
     if (map.rain) addRain(scene);
     var white = [0.93, 0.93, 0.9], red = [0.86, 0.14, 0.13], blue = [0.13, 0.42, 0.82];
-    var WC = { snow: [[0.97, 0.98, 1.0], [0.86, 0.9, 0.97]], coast: [white, blue], rail: [[0.8, 0.82, 0.85], [0.62, 0.64, 0.68]] }[map.walls] || [white, red];   // 눈 둔덕 / 파란 벽 / 가드레일
-    var KC = map.walls === 'coast' ? [white, blue] : [white, red];
+    var WC = { snow: [[0.97, 0.98, 1.0], [0.86, 0.9, 0.97]], coast: [white, blue], rail: [[0.8, 0.82, 0.85], [0.62, 0.64, 0.68]], school: [[0.86, 0.86, 0.84], [0.74, 0.75, 0.76]] }[map.walls] || [white, red];   // 눈 둔덕 / 파란 벽 / 가드레일 / 학교 콘크리트 턱
+    var KC = map.walls === 'coast' ? [white, blue] : map.walls === 'school' ? [white, [0.96, 0.78, 0.14]] : [white, red];
     [1, -1].forEach(function (sd) {
       scene.add(new THREE.Mesh(stripGeo(tr, sd * (hw - 0.4), sd * (hw - 0.85), 0.035, 0.035, function () { return white; }), vmat({})));
       scene.add(new THREE.Mesh(stripGeo(tr, sd * (hw + 1.1), sd * hw, 0.04, 0.04, function (i) { return (Math.floor(i / 3) % 2) ? KC[0] : KC[1]; }), vmat({})));   // 연석
@@ -3963,6 +3969,308 @@
         var pk = new THREE.Mesh(new THREE.ConeGeometry(pr, ph, 8), new THREE.MeshStandardMaterial({ color: 0x7b6a55, roughness: 1, flatShading: true }));
         pk.position.set(Math.cos(an5) * rad5, ph / 2 - 10, Math.sin(an5) * rad5); scene.add(pk);
         if (ph > 230) { var pc2 = new THREE.Mesh(new THREE.ConeGeometry(pr * 0.3, ph * 0.28, 8), new THREE.MeshStandardMaterial({ color: 0xf3f5f8, roughness: 1, flatShading: true })); pc2.position.set(pk.position.x, ph - 10 - ph * 0.14 + 0.4, pk.position.z); scene.add(pc2); }
+      }
+    } else if (map.theme === 'school') {
+      /* ---- 창원기계공고: 교육단지 대로, 정문·후문, 본관, 실습동(톱니 지붕), 구름다리, 운동장, 체육관 ----
+         실제 도면이 아니라 학교 앞 대로와 교내를 달리는 느낌으로 새로 꾸민 배치 (좌표 단위: m) */
+      ground.position.y = -0.3;                                            // 교내 바닥·운동장이 겹쳐 깜빡이지 않게 풀밭을 조금 내림
+      var MC = {};
+      function M(c, r2) { var key = c + '|' + (r2 || 0.85); if (!MC[key]) MC[key] = new THREE.MeshStandardMaterial({ color: new THREE.Color(c).convertSRGBToLinear(), roughness: r2 || 0.85 }); return MC[key]; }   // 적은 색 그대로 보이게
+      function box(x0, x1, z0, z1, y0, y1, m) {
+        var b = new THREE.Mesh(new THREE.BoxGeometry(x1 - x0, y1 - y0, z1 - z0), m);
+        b.position.set((x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2); scene.add(b); return b;
+      }
+      function flat(x0, x1, z0, z1, y, m) {
+        var p = new THREE.Mesh(new THREE.PlaneGeometry(x1 - x0, z1 - z0), m);
+        p.rotation.x = -Math.PI / 2; p.position.set((x0 + x1) / 2, y, (z0 + z1) / 2); scene.add(p); return p;
+      }
+      function textTex(txt, w, h, bg, fg, px) {
+        return canvasTex(w, h, function (g, W2, H2) {
+          g.fillStyle = bg; g.fillRect(0, 0, W2, H2); g.fillStyle = fg;
+          g.font = 'bold ' + px + 'px "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
+          g.fillText(txt, W2 / 2, H2 / 2 + 2);
+        });
+      }
+      function board(tex, w, h, x, y, z, ry) {                             // 글씨판: ry = 앞면이 바라보는 방향
+        var p = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshStandardMaterial({ map: tex, roughness: 0.7 }));
+        p.position.set(x, y, z); p.rotation.y = ry || 0; scene.add(p); return p;
+      }
+      function repTex(t, rx, ry) { t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(rx, ry); return t; }
+      var SCHOOL = '창원기계공업고등학교';
+
+      /* 바닥: 교내 포장, 화단 */
+      var F = { x0: -262, x1: 250, z0: -215, z1: 106 };                    // 학교 담장
+      flat(F.x0, F.x1, F.z0, F.z1, -0.1, M('#b9b3a3', 1));
+      var grassM = M('#6f9f4f', 1);
+      flat(50, 84, -97, -84, -0.07, grassM); flat(134, 192, -97, -84, -0.07, grassM);
+
+      /* 교육단지 대로: 트랙(북쪽 차로) 건너편 반대 차로, 인도, 횡단보도 */
+      var laneTex = repTex(canvasTex(256, 64, function (g, W2, H2) {
+        g.fillStyle = '#80838b'; g.fillRect(0, 0, W2, H2);
+        g.fillStyle = '#f2c230'; g.fillRect(0, 2, W2, 2); g.fillRect(0, 6, W2, 2);           // 노란 중앙선(겹선)
+        g.fillStyle = '#e8e8e4'; g.fillRect(0, 23, W2 * 0.5, 2); g.fillRect(0, 43, W2 * 0.5, 2); g.fillRect(0, 61, W2, 2);
+      }), 680 / 14, 1);
+      flat(-340, 340, 150.5, 173, -0.02, new THREE.MeshStandardMaterial({ map: laneTex, roughness: 0.9 }));
+      var asphM = M('#80838b', 0.9);                                       // 트랙 도로와 같은 밝기
+      flat(186, 340, 129, 150.5, -0.02, asphM); flat(-340, -204, 129, 150.5, -0.02, asphM);
+      var walkM = M('#cbc3b3', 0.95);
+      box(-340, 340, 173, 179, -0.1, 0.15, walkM);                         // 남쪽 인도
+      box(-160, 140, 116, 129, -0.1, 0.12, walkM);                         // 학교 담장 앞 인도
+      box(186, 340, 116, 129, -0.1, 0.12, walkM); box(-340, -204, 116, 129, -0.1, 0.12, walkM);
+      var zebra = [];
+      [110, -150].forEach(function (cx) {                                  // 횡단보도 (트랙 위 + 반대 차로)
+        for (var zz = 133.5; zz < 171; zz += 1.9) if (zz < 147.5 || zz > 152) zebra.push([cx, zz + 0.475, zz < 150 ? 0.04 : 0.0]);
+      });
+      var zgeo = new THREE.PlaneGeometry(4.4, 0.95); zgeo.rotateX(-Math.PI / 2);
+      var zebraIM = new THREE.InstancedMesh(zgeo, new THREE.MeshBasicMaterial({ color: 0xeeeeea }), zebra.length);
+      zebra.forEach(function (q, n) { dummy.rotation.set(0, 0, 0); dummy.scale.set(1, 1, 1); dummy.position.set(q[0], q[2], q[1]); dummy.updateMatrix(); zebraIM.setMatrixAt(n, dummy.matrix); });
+      scene.add(zebraIM);
+
+      /* 담장: 초록 철망 + 기둥, 정문·후문 자리만 비움 */
+      var meshTex = canvasTex(64, 64, function (g, W2, H2) {
+        g.clearRect(0, 0, W2, H2); g.strokeStyle = '#2f6b45'; g.lineWidth = 4;
+        g.beginPath(); g.moveTo(0, 0); g.lineTo(W2, H2); g.moveTo(W2, 0); g.lineTo(0, H2); g.stroke();
+      });
+      var postM = M('#2b5a3c', 0.6), postGeo = new THREE.CylinderGeometry(0.07, 0.07, 2.4, 6), posts = [];
+      function fence(x0, z0, x1, z1) {
+        var len = Math.hypot(x1 - x0, z1 - z0), t = meshTex.clone(); t.needsUpdate = true; repTex(t, len / 1.1, 2.2);
+        var p = new THREE.Mesh(new THREE.PlaneGeometry(len, 2.4), new THREE.MeshStandardMaterial({ map: t, transparent: true, alphaTest: 0.35, side: THREE.DoubleSide, roughness: 0.8 }));
+        p.position.set((x0 + x1) / 2, 1.2, (z0 + z1) / 2); p.rotation.y = Math.atan2(-(z1 - z0), x1 - x0); scene.add(p);
+        var rail = new THREE.Mesh(new THREE.BoxGeometry(len, 0.08, 0.08), postM); rail.position.set(p.position.x, 2.4, p.position.z); rail.rotation.y = p.rotation.y; scene.add(rail);
+        for (var s2 = 0; s2 <= len; s2 += 3) posts.push([x0 + (x1 - x0) * s2 / len, z0 + (z1 - z0) * s2 / len]);
+      }
+      fence(F.x0, F.z1, -206, F.z1); fence(-174, F.z1, 156, F.z1); fence(188, F.z1, F.x1, F.z1);
+      fence(F.x0, F.z0, F.x1, F.z0); fence(F.x0, F.z0, F.x0, F.z1); fence(F.x1, F.z0, F.x1, F.z1);
+      var postIM = new THREE.InstancedMesh(postGeo, postM, posts.length);
+      posts.forEach(function (q, n) { dummy.position.set(q[0], 1.2, q[1]); dummy.rotation.set(0, 0, 0); dummy.scale.set(1, 1, 1); dummy.updateMatrix(); postIM.setMatrixAt(n, dummy.matrix); });
+      scene.add(postIM);
+
+      /* 정문·후문: 도로 위 아치 + 담장 기둥, 정문 옆 교명석 */
+      function nearestIdx(px, pz) { var bi = 0, bd = 1e18; for (var q = 0; q < N; q++) { var ddx = tr.pts[q].x - px, ddz = tr.pts[q].z - pz, dd = ddx * ddx + ddz * ddz; if (dd < bd) { bd = dd; bi = q; } } return bi; }
+      var brickM = M('#9c5a43', 0.9), capM = M('#d8d2c4', 0.8);
+      function schoolGate(px, pz, label, wide) {
+        var gi = nearestIdx(px, pz), g2 = new THREE.Group();
+        g2.position.set(tr.pts[gi].x, 0, tr.pts[gi].z); g2.rotation.y = headingOf(tr, gi);
+        [1, -1].forEach(function (sd) {
+          var pl = new THREE.Mesh(new THREE.BoxGeometry(1.8, 7.6, 1.8), brickM); pl.position.set(0, 3.8, sd * (hw + 3.8)); g2.add(pl);
+          var cp = new THREE.Mesh(new THREE.BoxGeometry(2.2, 0.4, 2.2), capM); cp.position.set(0, 7.8, sd * (hw + 3.8)); g2.add(cp);
+        });
+        var bt = textTex(label, 1024, 112, '#163d7a', '#ffffff', wide ? 70 : 76);
+        var bm = new THREE.MeshStandardMaterial({ map: bt, roughness: 0.6 }), side = M('#163d7a', 0.6);
+        var bn = new THREE.Mesh(new THREE.BoxGeometry(1.0, 2.6, tr.width + 9.4), [bm, bm, side, side, side, side]);
+        bn.position.y = 6.9; g2.add(bn);
+        scene.add(g2);
+      }
+      schoolGate(172, 106, SCHOOL, true);
+      schoolGate(-190, 106, SCHOOL + ' 후문', true);
+      var rock = new THREE.Mesh(new THREE.DodecahedronGeometry(1, 0), M('#8c8c88', 1));
+      rock.scale.set(5.2, 2.6, 1.5); rock.position.set(197, 2, 112); rock.rotation.set(-0.08, -0.5, 0.05); scene.add(rock);
+      board(textTex(SCHOOL, 512, 96, '#5f625f', '#f6f2e6', 46), 7.6, 1.45, 196.2, 2.6, 113.45, -0.5);
+
+      /* 본관: 4층 + 가운데 시계탑, 앞에 국기게양대 */
+      var facade = canvasTex(1024, 128, function (g, W2, H2) {
+        g.fillStyle = '#efe7d4'; g.fillRect(0, 0, W2, H2);
+        for (var fl = 0; fl < 4; fl++) {
+          var y = 12 + fl * 29;
+          g.fillStyle = '#c7b38f'; g.fillRect(0, y + 22, W2, 4);
+          for (var c2 = 0; c2 < 40; c2++) { g.fillStyle = '#4d6c92'; g.fillRect(6 + c2 * 25.5, y, 17, 17); g.fillStyle = 'rgba(255,255,255,0.4)'; g.fillRect(6 + c2 * 25.5, y, 17, 3); }
+        }
+      });
+      var sideTex = canvasTex(256, 128, function (g, W2, H2) {
+        g.fillStyle = '#efe7d4'; g.fillRect(0, 0, W2, H2);
+        for (var fl = 0; fl < 4; fl++) { var y = 12 + fl * 29; g.fillStyle = '#c7b38f'; g.fillRect(0, y + 22, W2, 4); for (var c2 = 0; c2 < 6; c2++) { g.fillStyle = '#4d6c92'; g.fillRect(14 + c2 * 41, y, 17, 17); } }
+      });
+      var fM = new THREE.MeshStandardMaterial({ map: facade, roughness: 0.8 }), sM = new THREE.MeshStandardMaterial({ map: sideTex, roughness: 0.8 }), roofM = M('#8d8f94', 0.9);
+      var mainB = new THREE.Mesh(new THREE.BoxGeometry(150, 17, 40), [sM, sM, roofM, roofM, fM, fM]);
+      mainB.position.set(122, 8.5, -120); scene.add(mainB);
+      box(108, 136, -104, -95, 0, 23, M('#e9dfca', 0.8));                // 시계탑
+      box(106, 138, -105, -94, 23, 24, roofM);
+      box(111, 133, -95, -88, 3.6, 4.1, M('#7d8088', 0.6));               // 현관 지붕
+      [112, 132].forEach(function (cx) { box(cx - 0.3, cx + 0.3, -89, -88.4, 0, 3.6, M('#d0ccc2')); });
+      board(textTex(SCHOOL, 1024, 128, '#163d7a', '#ffffff', 78), 26, 3.2, 122, 15.2, -94.9, 0);
+      var clock = new THREE.Mesh(new THREE.CircleGeometry(2.4, 32), new THREE.MeshStandardMaterial({ roughness: 0.5, map: canvasTex(128, 128, function (g) {
+        g.fillStyle = '#ffffff'; g.beginPath(); g.arc(64, 64, 62, 0, 7); g.fill(); g.strokeStyle = '#163d7a'; g.lineWidth = 8; g.stroke();
+        g.fillStyle = '#163d7a'; for (var hh2 = 0; hh2 < 12; hh2++) { var a3 = hh2 / 12 * Math.PI * 2; g.fillRect(64 + Math.sin(a3) * 48 - 3, 64 - Math.cos(a3) * 48 - 3, 6, 6); }
+        g.strokeStyle = '#111'; g.lineWidth = 6; g.beginPath(); g.moveTo(64, 64); g.lineTo(64, 28); g.moveTo(64, 64); g.lineTo(92, 72); g.stroke();
+      }) }));
+      clock.position.set(122, 19.6, -94.9); scene.add(clock);
+      var flagTex = [
+        canvasTex(96, 64, function (g) {                                   // 태극기
+          g.fillStyle = '#fff'; g.fillRect(0, 0, 96, 64);
+          g.fillStyle = '#cd2e3a'; g.beginPath(); g.arc(48, 32, 16, Math.PI, 0); g.fill();
+          g.fillStyle = '#0047a0'; g.beginPath(); g.arc(48, 32, 16, 0, Math.PI); g.fill();
+          g.fillStyle = '#cd2e3a'; g.beginPath(); g.arc(40, 32, 8, 0, Math.PI * 2); g.fill();
+          g.fillStyle = '#0047a0'; g.beginPath(); g.arc(56, 32, 8, 0, Math.PI * 2); g.fill();
+          g.fillStyle = '#111';
+          [[18, 12, 0.6], [78, 52, 0.6], [78, 12, -0.6], [18, 52, -0.6]].forEach(function (t3) {
+            g.save(); g.translate(t3[0], t3[1]); g.rotate(t3[2]); for (var b3 = 0; b3 < 3; b3++) g.fillRect(-8, -6 + b3 * 4.5, 16, 3); g.restore();
+          });
+        }),
+        textTex('창원기계공고', 96, 64, '#163d7a', '#ffffff', 15),
+        textTex('정밀기계', 96, 64, '#1d7a4c', '#ffffff', 18)
+      ];
+      [86, 94, 102].forEach(function (fx, n) {
+        var pole = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.11, 12, 8), M('#d9dde2', 0.4)); pole.position.set(fx, 6, -90); scene.add(pole);
+        var fl2 = new THREE.Mesh(new THREE.PlaneGeometry(2.6, 1.75), new THREE.MeshStandardMaterial({ map: flagTex[n], side: THREE.DoubleSide, roughness: 0.9 }));
+        fl2.position.set(fx + 1.35, 10.9, -90); scene.add(fl2);
+      });
+
+      /* 실습동 두 동: 공장처럼 톱니 지붕 + 큰 셔터, 그리고 본관과 이어지는 구름다리 */
+      var shopWall = M('#bcc6cf', 0.8), shopRoof = M('#8c97a3', 0.6), glassM = new THREE.MeshStandardMaterial({ color: 0x8fb8d8, roughness: 0.2, metalness: 0.3 });
+      var doorTex = canvasTex(64, 64, function (g, W2, H2) { g.fillStyle = '#d7dadf'; g.fillRect(0, 0, W2, H2); g.fillStyle = '#aab0b8'; for (var y3 = 3; y3 < H2; y3 += 6) g.fillRect(0, y3, W2, 2); });
+      function workshop(x0, x1, z0, z1, label, faceX) {
+        var H0 = 8, teeth = Math.round((z1 - z0) / 8.5), tl = (z1 - z0) / teeth, th = 3.4, sh = new THREE.Shape();
+        box(x0, x1, z0, z1, 0, H0, shopWall);
+        sh.moveTo(z0, H0 - 0.2); sh.lineTo(z0, H0);
+        for (var q = 0; q < teeth; q++) { var za = z0 + q * tl; sh.lineTo(za, H0 + th); sh.lineTo(za + tl, H0); }
+        sh.lineTo(z1, H0 - 0.2); sh.closePath();
+        var eg = new THREE.ExtrudeGeometry(sh, { depth: x1 - x0, bevelEnabled: false });
+        eg.rotateY(-Math.PI / 2); eg.translate(x1, 0, 0);
+        scene.add(new THREE.Mesh(eg, [shopWall, shopRoof]));
+        for (q = 0; q < teeth; q++) {                                      // 톱니 지붕의 북쪽 유리창
+          var gl = new THREE.Mesh(new THREE.PlaneGeometry(x1 - x0 - 0.6, th - 0.5), glassM);
+          gl.position.set((x0 + x1) / 2, H0 + th / 2, z0 + q * tl - 0.06); gl.rotation.y = Math.PI; scene.add(gl);
+        }
+        var ry = faceX > 0 ? Math.PI / 2 : -Math.PI / 2, fx2 = faceX > 0 ? x1 + 0.06 : x0 - 0.06;
+        [0.14, 0.86].forEach(function (u) { board(doorTex, 6.5, 5.6, fx2, 2.8, z0 + (z1 - z0) * u, ry); });
+        board(textTex(label, 768, 96, '#ffffff', '#163d7a', 64), 20, 2.5, fx2, 5.4, (z0 + z1) / 2, ry);
+      }
+      workshop(-75, -40, -160, -92, '실습동', -1);
+      workshop(-32, 2, -160, -92, '정밀기계시스템과', 1);
+      var bridgeTex = canvasTex(256, 32, function (g, W2, H2) { g.fillStyle = '#e6ddc8'; g.fillRect(0, 0, W2, H2); g.fillStyle = '#5b7ea6'; for (var c3 = 0; c3 < 16; c3++) g.fillRect(4 + c3 * 16, 8, 12, 16); });
+      var brM = new THREE.MeshStandardMaterial({ map: bridgeTex, roughness: 0.7 }), brEnd = M('#e6ddc8');
+      var brg = new THREE.Mesh(new THREE.BoxGeometry(45, 3.4, 8), [brEnd, brEnd, roofM, brEnd, brM, brM]);
+      brg.position.set(24.5, 8.9, -120); scene.add(brg);                   // 구름다리 (트랙이 바로 아래로 지나감)
+
+      /* 체육관: 파란 아치 지붕 */
+      var gymWall = canvasTex(256, 64, function (g, W2, H2) { g.fillStyle = '#e2dccd'; g.fillRect(0, 0, W2, H2); g.fillStyle = '#5b7ea6'; for (var c4 = 0; c4 < 10; c4++) g.fillRect(8 + c4 * 25, 10, 16, 14); g.fillStyle = '#c9bfa8'; g.fillRect(0, 54, W2, 10); });
+      var gwM = new THREE.MeshStandardMaterial({ map: gymWall, roughness: 0.85 });
+      box(-165, -115, -48, 22, 0, 9, gwM);
+      var arch = new THREE.CylinderGeometry(25, 25, 70, 28, 1, false, Math.PI / 2, Math.PI);
+      arch.scale(1, 1, 0.32); arch.rotateX(Math.PI / 2);
+      var archM = new THREE.Mesh(arch, M('#3f78b5', 0.55)); archM.position.set(-140, 9, -13); scene.add(archM);
+      board(textTex('체육관', 384, 96, '#163d7a', '#ffffff', 64), 12, 3, -165.06, 6, -13, -Math.PI / 2);
+
+      /* 그 밖의 교사동 (이름 없이) */
+      var bldTex = canvasTex(256, 128, function (g, W2, H2) {
+        g.fillStyle = '#e8e1d0'; g.fillRect(0, 0, W2, H2);
+        for (var fl = 0; fl < 4; fl++) for (var c5 = 0; c5 < 10; c5++) { g.fillStyle = '#56779c'; g.fillRect(8 + c5 * 25, 12 + fl * 29, 15, 16); }
+      });
+      var bldM = new THREE.MeshStandardMaterial({ map: bldTex, roughness: 0.8 });
+      box(-250, -215, -160, -60, 0, 16, bldM);
+      box(205, 242, -140, -55, 0, 13, bldM);
+
+      /* 운동장: 우레탄 트랙 + 인조잔디 축구장, 골대, 스탠드 */
+      var fieldTex = canvasTex(1024, 552, function (g, W2, H2) {
+        function stad(x, y, w, h) { var r = h / 2; g.beginPath(); g.moveTo(x + r, y); g.lineTo(x + w - r, y); g.arc(x + w - r, y + r, r, -Math.PI / 2, Math.PI / 2); g.lineTo(x + r, y + h); g.arc(x + r, y + r, r, Math.PI / 2, Math.PI * 1.5); g.closePath(); }
+        g.fillStyle = '#b9b3a3'; g.fillRect(0, 0, W2, H2);
+        g.fillStyle = '#b65a44'; stad(4, 3, 1016, 546); g.fill();
+        g.strokeStyle = 'rgba(255,255,255,0.85)'; g.lineWidth = 1.6;
+        for (var ln2 = 1; ln2 < 6; ln2++) { stad(4 + ln2 * 6, 3 + ln2 * 6, 1016 - ln2 * 12, 546 - ln2 * 12); g.stroke(); }
+        stad(40, 39, 944, 474); g.fillStyle = '#3f8a3e'; g.fill();
+        g.save(); stad(40, 39, 944, 474); g.clip();
+        for (var st3 = 0; st3 < 20; st3++) { g.fillStyle = st3 % 2 ? 'rgba(255,255,255,0.05)' : 'rgba(0,0,0,0.04)'; g.fillRect(40 + st3 * 47.2, 0, 47.2, H2); }
+        g.restore();
+        g.strokeStyle = '#ffffff'; g.lineWidth = 3;
+        g.strokeRect(287, 131, 450, 290); g.beginPath(); g.moveTo(512, 131); g.lineTo(512, 421); g.stroke();
+        g.beginPath(); g.arc(512, 276, 45, 0, Math.PI * 2); g.stroke();
+        g.strokeRect(287, 186, 80, 180); g.strokeRect(657, 186, 80, 180);
+        g.strokeRect(287, 236, 27, 80); g.strokeRect(710, 236, 27, 80);
+      });
+      flat(-95, 110, -30, 80, -0.05, new THREE.MeshStandardMaterial({ map: fieldTex, roughness: 0.95 }));
+      var goalM = M('#f4f4f4', 0.5);
+      [-37.5, 52.5].forEach(function (gx) {
+        [-3.65, 3.65].forEach(function (dz2) { box(gx - 0.08, gx + 0.08, 25 + dz2 - 0.08, 25 + dz2 + 0.08, 0, 2.44, goalM); });
+        box(gx - 0.08, gx + 0.08, 21.35, 28.65, 2.36, 2.52, goalM);
+      });
+      var standM = M('#c3bdb0', 0.95);
+      for (var tier = 0; tier < 4; tier++) box(-45, 60, -45, -33 - tier * 3, 0, 0.6 * (tier + 1), standM);
+      box(1, 14, -48, -45, 0, 3.2, M('#d8d0bf'));                          // 조회대
+      box(0, 15, -49, -44, 3.2, 3.5, roofM);
+
+      /* 주차장 + 세워 둔 차 */
+      var parkTex = repTex(canvasTex(64, 64, function (g, W2, H2) { g.fillStyle = '#6e7178'; g.fillRect(0, 0, W2, H2); g.fillStyle = '#e6e6e0'; g.fillRect(0, 0, 18, 2); g.fillRect(W2 - 18, 0, 18, 2); }), 1, 20);
+      flat(200, 242, -30, 90, -0.07, new THREE.MeshStandardMaterial({ map: parkTex, roughness: 0.9 }));
+      var pcs = [];
+      for (var pz2 = -27; pz2 < 88; pz2 += 6) [207.5, 234.5].forEach(function (px2) { if (Math.random() < 0.72) pcs.push([px2, pz2 + 3]); });
+      var carBody = new THREE.InstancedMesh(new THREE.BoxGeometry(4.4, 1.15, 1.85), new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.45, metalness: 0.3 }), pcs.length);
+      var carTop = new THREE.InstancedMesh(new THREE.BoxGeometry(2.4, 0.75, 1.65), new THREE.MeshStandardMaterial({ color: 0x2b3340, roughness: 0.25, metalness: 0.4 }), pcs.length);
+      var ccol = new THREE.Color(), PAL = ['#f2f2f2', '#1f1f22', '#9aa1aa', '#b8282b', '#2a4f8f', '#d9d4c8'];
+      pcs.forEach(function (q, n) {
+        dummy.rotation.set(0, 0, 0); dummy.scale.set(1, 1, 1);
+        dummy.position.set(q[0], 0.75, q[1]); dummy.updateMatrix(); carBody.setMatrixAt(n, dummy.matrix);
+        dummy.position.set(q[0] + (q[0] < 220 ? 0.3 : -0.3), 1.65, q[1]); dummy.updateMatrix(); carTop.setMatrixAt(n, dummy.matrix);
+        ccol.set(PAL[n % PAL.length]).convertSRGBToLinear(); carBody.setColorAt(n, ccol);
+      });
+      scene.add(carBody); scene.add(carTop);
+
+      /* 나무: 대로변 벚나무 + 교내 나무 */
+      var noGo = [[40, 204, -146, -82], [-80, 8, -166, -86], [-171, -109, -54, 28], [-101, 116, -36, 86], [-51, 66, -52, -28], [196, 246, -146, 94], [-256, -209, -166, -54], [-2, 51, -126, -114], [170, 225, 95, 120]];
+      function freeSpot(x, z) {
+        if (distToTrack(tr, x, z) < hw + 6) return false;
+        for (var q = 0; q < noGo.length; q++) { var r4 = noGo[q]; if (x > r4[0] && x < r4[1] && z > r4[2] && z < r4[3]) return false; }
+        return true;
+      }
+      var tpos = [];
+      for (var tx2 = -330; tx2 <= 330; tx2 += 12) {
+        tpos.push([tx2 + rrand(-1, 1), 176.5, 1]);                         // 남쪽 인도
+        if (tx2 > -155 && tx2 < 135 || tx2 > 192 || tx2 < -210) tpos.push([tx2 + 6, 122.5, 1]);   // 담장 앞
+      }
+      var campusN = Math.round(150 * GX.dens), tries2 = 0;
+      while (tpos.length < 200 + campusN && tries2 < 4000) {
+        tries2++;
+        var cx3 = rrand(F.x0 + 4, F.x1 - 4), cz3 = rrand(F.z0 + 4, F.z1 - 4);
+        if (freeSpot(cx3, cz3)) tpos.push([cx3, cz3, Math.random() < 0.25 ? 1 : 0]);
+      }
+      var tc2 = tpos.length;
+      var trunk2 = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.28, 0.4, 3.4, 6), new THREE.MeshStandardMaterial({ color: 0x5e4630, roughness: 1 }), tc2);
+      var crown2 = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(1, 1), new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.9, flatShading: true }), tc2);
+      var tcol = new THREE.Color();
+      tpos.forEach(function (q, n) {
+        var sc = rrand(0.85, 1.25);
+        dummy.rotation.set(0, rrand(0, 3), 0); dummy.scale.set(sc, sc, sc); dummy.position.set(q[0], 1.7 * sc, q[1]); dummy.updateMatrix(); trunk2.setMatrixAt(n, dummy.matrix);
+        dummy.scale.set(3.3 * sc, 2.7 * sc, 3.3 * sc); dummy.position.set(q[0], 4.9 * sc, q[1]); dummy.updateMatrix(); crown2.setMatrixAt(n, dummy.matrix);
+        if (q[2]) tcol.setHSL(rrand(0.93, 0.97), rrand(0.6, 0.8), rrand(0.76, 0.84)).convertSRGBToLinear(); else tcol.setHSL(rrand(0.26, 0.33), rrand(0.4, 0.6), rrand(0.25, 0.36));
+        crown2.setColorAt(n, tcol);
+      });
+      scene.add(trunk2); scene.add(crown2);
+
+      /* 가로등 (대로) */
+      var lpM = M('#5c6068', 0.5), lps = [];
+      for (var lx = -320; lx <= 320; lx += 40) { lps.push([lx, 174.2, -1]); if (lx > -150 && lx < 130) lps.push([lx + 20, 117.5, 1]); }
+      lps.forEach(function (q) {
+        box(q[0] - 0.12, q[0] + 0.12, q[1] - 0.12, q[1] + 0.12, 0, 8, lpM);
+        box(q[0] - 0.08, q[0] + 0.08, Math.min(q[1], q[1] + q[2] * 3), Math.max(q[1], q[1] + q[2] * 3), 7.9, 8.1, lpM);
+      });
+
+      /* 교육단지 주변 건물: 남쪽 아파트, 동·서·북쪽 학교 건물들 */
+      var aptTex = canvasTex(64, 128, function (g, W2, H2) {
+        g.fillStyle = '#ece6da'; g.fillRect(0, 0, W2, H2);
+        for (var yy = 0; yy < 16; yy++) for (var xx = 0; xx < 6; xx++) { g.fillStyle = '#7d93ad'; g.fillRect(3 + xx * 10, 3 + yy * 8, 7, 4); }
+      });
+      var outer = [];
+      for (var ax = -460; ax <= 460; ax += rrand(55, 75)) outer.push([ax, rrand(215, 260), rrand(42, 60), 14, rrand(36, 62)]);   // 아파트 (x, z, 폭, 깊이, 높이)
+      for (var ax2 = -430; ax2 <= 430; ax2 += rrand(70, 100)) outer.push([ax2, rrand(300, 340), rrand(42, 60), 14, rrand(40, 70)]);
+      var tries3 = 0;
+      while (outer.length < 80 && tries3 < 2000) {                         // 담장·대로와 겹치지 않는 곳에만
+        tries3++;
+        var ox = rrand(-540, 540), oz = rrand(-500, 90), ow = rrand(40, 90), od = rrand(16, 30);
+        var bx0 = ox - ow / 2, bx1 = ox + ow / 2, bz0 = oz - od / 2, bz1 = oz + od / 2;
+        if (bx1 > F.x0 - 14 && bx0 < F.x1 + 14 && bz1 > F.z0 - 14) continue;
+        if (bz1 > 96) continue;
+        if (distToTrack(tr, ox, oz) < 60) continue;
+        outer.push([ox, oz, ow, od, rrand(12, 22)]);
+      }
+      var obld = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 1, 1), new THREE.MeshStandardMaterial({ map: aptTex, roughness: 0.85 }), outer.length);
+      outer.forEach(function (q, n) { dummy.rotation.set(0, 0, 0); dummy.scale.set(q[2], q[4], q[3]); dummy.position.set(q[0], q[4] / 2, q[1]); dummy.updateMatrix(); obld.setMatrixAt(n, dummy.matrix); });
+      scene.add(obld);
+
+      /* 창원을 둘러싼 산 */
+      var mtnM = new THREE.MeshStandardMaterial({ color: 0x55784f, roughness: 1, flatShading: true });
+      for (k = 0; k < 16; k++) {
+        var an3 = k / 16 * Math.PI * 2 + rrand(-0.12, 0.12), rd3 = rrand(820, 1050), mh = rrand(140, 260);
+        var mt = new THREE.Mesh(new THREE.ConeGeometry(1, 1, 9), mtnM);
+        mt.scale.set(rrand(260, 420), mh, rrand(220, 360)); mt.position.set(Math.cos(an3) * rd3, mh / 2 - 6, Math.sin(an3) * rd3); mt.rotation.y = rrand(0, 3); scene.add(mt);
       }
     } else if (map.theme === 'desert') {
       var rcount = Math.round(260 * GX.dens);
@@ -4558,7 +4866,7 @@
 
   /* ===================== 오늘의 도전 (날짜마다 바뀜, 하루 한 번 보상) ===================== */
   /* 기준 시간: 시험 운전(맑음, 보통)으로 각 차가 각 맵을 끝까지 달린 시간(초) */
-  var DAILY_REF = {"drag2k":{"electric":25.5,"formula":24.1,"hatch":31.8,"muscle":28.6,"proto":25.5,"rally":34.7,"rookie":33.0,"touring":29.5,"truck":45.1,"vintage":34.2,"wedge":27.7},"gp":{"electric":185.6,"formula":174.3,"hatch":214.6,"muscle":213.7,"proto":179.1,"rally":207.5,"rookie":225.7,"touring":193.5,"truck":271.5,"vintage":223.2,"wedge":187.5},"suzuka":{"electric":220.0,"formula":206.9,"hatch":254.7,"muscle":253.7,"proto":212.6,"rally":243.6,"rookie":268.0,"touring":229.1,"truck":322.2,"vintage":264.6,"wedge":222.1},"green":{"electric":54.3,"formula":51.9,"hatch":63.5,"muscle":62.3,"proto":53.2,"rally":61.7,"rookie":68.0,"touring":57.4,"truck":80.6,"vintage":69.1,"wedge":55.4},"desert":{"electric":64.0,"formula":59.5,"hatch":73.5,"muscle":73.0,"proto":61.4,"rally":70.9,"rookie":77.1,"touring":66.3,"truck":92.7,"vintage":77.1,"wedge":64.5},"city":{"electric":62.2,"formula":58.2,"hatch":71.8,"muscle":71.2,"proto":60.1,"rally":68.5,"rookie":75.1,"touring":64.5,"truck":90.1,"vintage":76.0,"wedge":62.6},"snow":{"electric":86.9,"formula":81.1,"hatch":100.8,"muscle":101.0,"proto":83.1,"rally":94.8,"rookie":105.7,"touring":89.7,"truck":122.7,"vintage":104.2,"wedge":87.0},"coast":{"electric":100.2,"formula":94.4,"hatch":117.5,"muscle":115.1,"proto":97.4,"rally":114.5,"rookie":122.7,"touring":105.7,"truck":149.0,"vintage":122.2,"wedge":102.3},"mountain":{"electric":103.7,"formula":98.3,"hatch":121.3,"muscle":119.4,"proto":101.0,"rally":117.5,"rookie":127.0,"touring":108.9,"truck":152.6,"vintage":126.0,"wedge":105.1}};
+  var DAILY_REF = {"cmhs":{"electric":107.1,"formula":100.3,"hatch":124.5,"muscle":124.1,"proto":103.5,"rally":117.6,"rookie":130.8,"touring":111.1,"truck":157.6,"vintage":128.8,"wedge":108.0},"drag2k":{"electric":25.5,"formula":24.1,"hatch":31.8,"muscle":28.6,"proto":25.5,"rally":34.7,"rookie":33.0,"touring":29.5,"truck":45.1,"vintage":34.2,"wedge":27.7},"gp":{"electric":185.6,"formula":174.3,"hatch":214.6,"muscle":213.7,"proto":179.1,"rally":207.5,"rookie":225.7,"touring":193.5,"truck":271.5,"vintage":223.2,"wedge":187.5},"suzuka":{"electric":220.0,"formula":206.9,"hatch":254.7,"muscle":253.7,"proto":212.6,"rally":243.6,"rookie":268.0,"touring":229.1,"truck":322.2,"vintage":264.6,"wedge":222.1},"green":{"electric":54.3,"formula":51.9,"hatch":63.5,"muscle":62.3,"proto":53.2,"rally":61.7,"rookie":68.0,"touring":57.4,"truck":80.6,"vintage":69.1,"wedge":55.4},"desert":{"electric":64.0,"formula":59.5,"hatch":73.5,"muscle":73.0,"proto":61.4,"rally":70.9,"rookie":77.1,"touring":66.3,"truck":92.7,"vintage":77.1,"wedge":64.5},"city":{"electric":62.2,"formula":58.2,"hatch":71.8,"muscle":71.2,"proto":60.1,"rally":68.5,"rookie":75.1,"touring":64.5,"truck":90.1,"vintage":76.0,"wedge":62.6},"snow":{"electric":86.9,"formula":81.1,"hatch":100.8,"muscle":101.0,"proto":83.1,"rally":94.8,"rookie":105.7,"touring":89.7,"truck":122.7,"vintage":104.2,"wedge":87.0},"coast":{"electric":100.2,"formula":94.4,"hatch":117.5,"muscle":115.1,"proto":97.4,"rally":114.5,"rookie":122.7,"touring":105.7,"truck":149.0,"vintage":122.2,"wedge":102.3},"mountain":{"electric":103.7,"formula":98.3,"hatch":121.3,"muscle":119.4,"proto":101.0,"rally":117.5,"rookie":127.0,"touring":108.9,"truck":152.6,"vintage":126.0,"wedge":105.1}};
   function dayKey(d) { d = d || new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
   function prevDayKey(key) { var p = key.split('-').map(Number), d = new Date(p[0], p[1] - 1, p[2]); d.setDate(d.getDate() - 1); return dayKey(d); }
   function rng32(seed) { return function () { seed |= 0; seed = seed + 0x6D2B79F5 | 0; var t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
